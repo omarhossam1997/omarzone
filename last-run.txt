@@ -1,0 +1,22 @@
+2026-12-02 updated 25/31 offers
+CHANGE iph17/noon: 72640 -> 72600
+CHANGE iph16/noon: 61918 -> 61549
+CHANGE a56/noon: 25305 -> 24805
+CHANGE a56/amazon: 26699 -> 25300
+CHANGE a16/noon: 11990 -> 11342
+CHANGE a16/amazon: 11499 -> 11800
+CHANGE note17/noon: 16554 -> 15150
+SKIP note17/amazon: no_matching_listing (kept 16725)
+CHANGE tv50/amazon: 18999 -> 18475
+SKIP tv55/amazon: no_matching_listing (kept 19999)
+CHANGE tosh50/noon: 16799 -> 17499
+SKIP tosh50/amazon: no_matching_listing (kept 17499)
+CHANGE toshw/noon: 19874 -> 19819
+SKIP toshw/amazon: no_matching_listing (kept 19714)
+SKIP mideaac/noon: no_matching_listing (kept 21649)
+CHANGE fry92/noon: 7100 -> 7125
+CHANGE fry120/amazon: 5670 -> 5670.24
+CHANGE bd8/amazon: 5549 -> 5497
+HOLD lenovo/noon: 50500 -> 37940 jump over 20%, kept old, check by hand [Lenovo IdeaPad Slim 3 15IRH10 Laptop With 15.3 Inch WUXGA (1]
+CHANGE lenovo/amazon: 42499 -> 38999
+CHANGE jbl520/amazon: 2030 -> 2199.99
