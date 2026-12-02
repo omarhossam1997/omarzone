@@ -2,13 +2,13 @@
 """Daily price refresh for Noon and Amazon.eg (Jumia stays manual).
 Reads/writes the RAW data block inside index.html. Key comes from env SCRAPERAPI_KEY.
 Safety rules: only updates offers that already exist; skips a store if the fetch fails or no
-listing matches; rejects jumps over 20% (keeps old price, logs it); never invents prices."""
+listing matches; rejects jumps over 25% (keeps old price, logs it); never invents prices."""
 import os, re, sys, json, time, datetime, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 KEY = os.environ.get("SCRAPERAPI_KEY", "")
 HTML = os.path.join(os.path.dirname(__file__), "..", os.environ.get("TARGET", "index.html"))
-MAX_JUMP = 0.20
+MAX_JUMP = 0.25
 BAD = ["remote","controller","case","cover","protector","charger","strap","refurb","renewed","used",
        "bundle","pack of","screen guard","accessor","skin","sleeve","holder","adapter","cable","filter",
        "replacement","spare","usa version","e-sim only","esim only","grade","bracket","mount"]
@@ -60,7 +60,9 @@ def parse_noon(h):
         nxt = seg.find('plp-product-box-name')
         if nxt > 0: seg = seg[:nxt]
         pm = re.search(r'class="_amount_[^"]*">([\d,]+)<', seg)
-        if pm: out.append((m.group(1), float(pm.group(1).replace(",", ""))))
+        prev = [x for x in re.finditer(r'href="(/egypt-en/[^"?]*/p/)[^"]*"', h[:m.start()])]
+        path = prev[-1].group(1) if prev else ""
+        if pm: out.append((m.group(1), float(pm.group(1).replace(",", "")), path))
     return out
 
 def parse_amazon(h):
@@ -71,7 +73,8 @@ def parse_amazon(h):
         title = re.sub(r"<[^>]+>", " ", t.group(1)) if t else ""
         if al and len(al.group(1)) > len(title): title = al.group(1)
         p = re.search(r'a-offscreen">\s*EGP\s*([\d,]+(?:\.\d+)?)', b)
-        if title.strip() and p: out.append((re.sub(r"\s+", " ", title).strip(), float(p.group(1).replace(",", ""))))
+        a = re.search(r'data-asin="(\w{10})"', b)
+        if title.strip() and p: out.append((re.sub(r"\s+", " ", title).strip(), float(p.group(1).replace(",", "")), a.group(1) if a else ""))
     return out
 
 STORES = {
@@ -88,9 +91,25 @@ def job(args):
     except Exception as e:
         return p["id"], st, "fetch_failed: " + str(e)[:80], None
     if not items: return p["id"], st, "no_results_parsed", None
-    ok = [(t, pr) for t, pr in items if title_matches(p["q"], t)]
+    ok = [it for it in items if title_matches(p["q"], it[0])]
     if not ok: return p["id"], st, "no_matching_listing", None
-    return p["id"], st, "ok", min(ok, key=lambda x: x[1])
+    best = min(ok, key=lambda x: x[1])
+    if st == "amazon" and len(best) > 2 and best[2]:
+        # the search card shows the lowest offer; the product page (what the buyer lands on) can be higher, so use the page price
+        err = "product_page_price_not_found"
+        for attempt in range(3):          # the page sometimes comes back without the price block
+            try:
+                ph = fetch("https://www.amazon.eg/dp/" + best[2])
+            except Exception as e:
+                err = "product_page_fetch_failed: " + str(e)[:60]; continue
+            m = (re.search(r'corePriceDisplay_desktop_feature_div.{0,12000}?a-offscreen">\s*EGP\s*([\d,\.]+)', ph, re.S)
+                 or re.search(r'priceToPay.{0,1500}?a-offscreen">\s*EGP\s*([\d,\.]+)', ph, re.S)
+                 or re.search(r'id="apex_desktop".{0,12000}?a-offscreen">\s*EGP\s*([\d,\.]+)', ph, re.S)
+                 or re.search(r'a-offscreen">\s*EGP\s*([\d,\.]+)', ph))
+            if m:
+                best = (best[0], float(m.group(1).replace(",", "")), best[2]); err = ""; break
+        if err: return p["id"], st, err, None
+    return p["id"], st, "ok", best
 
 def ar_digits(s): return s.translate(str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩"))
 MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"]
@@ -101,20 +120,30 @@ def main():
     m = re.search(r"/\*DATA_START\*/\s*var RAW=(\[.*?\]);\s*/\*DATA_END\*/", s, re.S)
     raw = json.loads(m.group(1))
     today = datetime.date.today()
-    tasks = [(p, st) for p in raw for st in STORES if st in p["offers"]]
-    with ThreadPoolExecutor(4) as ex: results = list(ex.map(job, tasks))
     byid = {p["id"]: p for p in raw}
     log, updated = [], 0
+    # Jumia is not fetched automatically: prices, product links and affiliate short links come from jumia.json (edited by hand)
+    jpath = os.path.join(os.path.dirname(HTML), "jumia.json")
+    if os.path.exists(jpath):
+        for pid, j in json.load(open(jpath, encoding="utf8")).items():
+            if pid in byid and "jumia" in byid[pid]["offers"]:
+                note = byid[pid]["offers"]["jumia"][1]
+                byid[pid]["offers"]["jumia"] = [j["price"], note, j.get("date", ""), j.get("link", ""), j.get("url", "")]
+                log.append(f"JUMIA {pid}: {j['price']} {'affiliate link' if j.get('link') else 'no affiliate link yet'}")
+    if os.environ.get("SKIP_FETCH"): tasks, results = [], []
+    else:
+        tasks = [(p, st) for p in raw for st in STORES if st in p["offers"] and (not os.environ.get("ONLY") or p["id"] in os.environ["ONLY"].split(","))]
+        with ThreadPoolExecutor(4) as ex: results = list(ex.map(job, tasks))
     for pid, st, status, hit in results:
         p = byid[pid]; old = p["offers"][st][0]
         if status != "ok": log.append(f"SKIP {pid}/{st}: {status} (kept {old:g})"); continue
-        title, price = hit
+        title, price = hit[0], hit[1]; asin = hit[2] if len(hit) > 2 else ""
         if abs(price - old) / old > MAX_JUMP:
-            log.append(f"HOLD {pid}/{st}: {old:g} -> {price:g} jump over 20%, kept old, check by hand [{title[:60]}]"); continue
-        p["offers"][st] = [round(price), p["offers"][st][1], today.isoformat()]
+            log.append(f"HOLD {pid}/{st}: {old:g} -> {price:g} jump over 25%, kept old, check by hand [{title[:60]}]"); continue
+        p["offers"][st] = [round(price), p["offers"][st][1], today.isoformat()] + ([asin] if asin else [])
         if price != old: log.append(f"CHANGE {pid}/{st}: {old:g} -> {price:g}")
         updated += 1
-    if updated:
+    if updated or log:
         block = "/*DATA_START*/ var RAW=" + json.dumps(raw, ensure_ascii=False, separators=(",", ":")) + "; /*DATA_END*/"
         s = s[:m.start()] + block + s[m.end():]
         asof = ar_digits(f"{today.day} {MONTHS[today.month-1]} {today.year}")
@@ -123,6 +152,6 @@ def main():
     summary = f"{today} updated {updated}/{len(tasks)} offers\n" + "\n".join(log)
     open(os.path.join(os.path.dirname(HTML), "last-run.txt"), "w", encoding="utf8").write(summary + "\n")
     print(summary)
-    if updated == 0: sys.exit(1)   # makes the GitHub run show red when everything failed
+    if updated == 0 and tasks: sys.exit(1)   # makes the GitHub run show red when everything failed
 
 if __name__ == "__main__": main()
