@@ -1,0 +1,146 @@
+{
+ "iph17": {
+  "price": 73100,
+  "date": "2026-12-02",
+  "sku": "AP848MP2GTNXPNAFAMZ",
+  "url": "https://www.jumia.com.eg/apple-iphone-17-256gb-5g-nano-sim-esim-with-facetime-sage-135209194.html",
+  "link": "https://jmia.io/5UdqoeM",
+  "confirmed": true
+ },
+ "iph16": {
+  "price": 57499,
+  "date": "2026-12-02",
+  "sku": "AP848MP1XFHTXNAFAMZ",
+  "url": "https://www.jumia.com.eg/apple-iphone-16-single-sim-5g-128gb-ultramarine-135461661.html",
+  "link": "",
+  "confirmed": false
+ },
+ "iph15": {
+  "price": 54869,
+  "date": "2026-12-02",
+  "sku": "AP848MP38W4JRNAFAMZ",
+  "url": "https://www.jumia.com.eg/apple-iphone-15-128gb-black-tax-paid-warranty-2-years-abm-134343369.html",
+  "link": "https://jmia.io/PmP39Lu",
+  "confirmed": true
+ },
+ "a56": {
+  "price": 25999,
+  "date": "2026-12-02",
+  "sku": "SA024MP2YTBWFNAFAMZ",
+  "url": "https://www.jumia.com.eg/samsung-galaxy-a56-5g-android-smartphone-256gb-storage-8gb-ram-awesome-graphite-6x-os-upgrades-large-display-long-battery-life-1-year-warrantylocal-version-134770497.html",
+  "link": "https://jmia.io/t3KHaVe",
+  "confirmed": true
+ },
+ "a16": {
+  "price": 9499,
+  "date": "2026-12-02",
+  "sku": "SA024MP390SJ9NAFAMZ",
+  "url": "https://www.jumia.com.eg/samsung-galaxy-a16-dual-sim-128gb-4gb-ram-4g-lte-grey-135025569.html",
+  "link": "",
+  "confirmed": false
+ },
+ "note17": {
+  "price": 15905,
+  "date": "2026-12-02",
+  "sku": "XI606MP1YJULXNAFAMZ",
+  "url": "https://www.jumia.com.eg/xiaomi-redmi-note-17-dual-sim-4g-256gb-storage-6gb-ram-black-135299481.html",
+  "link": "",
+  "confirmed": false
+ },
+ "tv50": {
+  "price": 18199,
+  "date": "2026-12-02",
+  "sku": "SA024EL1T5ZL7NAFAMZ",
+  "url": "https://www.jumia.com.eg/samsung-50-inch-crystal-uhd-smart-tv-50u8000h-with-4k-resolution-and-samsung-vision-ai-2026-134445490.html",
+  "link": "",
+  "confirmed": false
+ },
+ "tv55": {
+  "price": 20499,
+  "date": "2026-12-02",
+  "sku": "SA024EL1Z4BMZNAFAMZ",
+  "url": "https://www.jumia.com.eg/55-inch-crystal-uhd-smart-tv-u8000h-with-4k-resolution-and-samsung-vision-ai-2026-samsung-mpg3930613.html",
+  "link": "https://jmia.io/S2TgG1j",
+  "confirmed": true
+ },
+ "tosh55": {
+  "price": 19499,
+  "date": "2026-12-02",
+  "sku": "TO026EA2IM0TRNAFAMZ",
+  "url": "https://www.jumia.com.eg/toshiba-55-inch-smart-tv-4k-uhd-led-built-in-receiver-55c350rp-134929125.html",
+  "link": "",
+  "confirmed": false
+ },
+ "tosh50": {
+  "price": 16499,
+  "date": "2026-12-02",
+  "sku": "TO026EA22DUQFNAFAMZ",
+  "url": "https://www.jumia.com.eg/toshiba-50-inch-smart-tv-4k-uhd-led-built-in-receiver-50c350rp-134973942.html",
+  "link": "https://jmia.io/4aXeKlW",
+  "confirmed": true
+ },
+ "lgw8": {
+  "price": 20499,
+  "date": "2026-12-02",
+  "sku": "LG178HA2VUM5DNAFAMZ",
+  "url": "https://www.jumia.com.eg/lg-8-kg-front-load-washing-machinethinq-wi-fi-inverter-direct-drive-motor-turbowash-onyx-black-f4y2tyg6x-133882447.html",
+  "link": "",
+  "confirmed": false
+ },
+ "toshw": {
+  "price": 19087,
+  "date": "2026-12-02",
+  "sku": "TO026HA21OODTNAFAMZ",
+  "url": "https://www.jumia.com.eg/toshiba-tw-bk90gf4egmk-washing-machine-fl8-kg-morandi-grey-1400-rpm-ufb-great-waves-wi-fi-steam-inverter-motor-131336732.html",
+  "link": "",
+  "confirmed": false
+ },
+ "mideaac": {
+  "price": 19999,
+  "date": "2026-12-02",
+  "sku": "MI710HA1PBO75NAFAMZ",
+  "url": "https://www.jumia.com.eg/xtreme-pro-air-conditioner-1.5-hp-cooling-only-12000-btu-fast-cooling-self-cleaning-white-mseft-12crn8f-midea-mpg3972460.html",
+  "link": "",
+  "confirmed": false
+ },
+ "fry92": {
+  "price": 6999,
+  "date": "2026-12-02",
+  "sku": "PH662HA1ANQ8ENAFAMZ",
+  "url": "https://www.jumia.com.eg/philips-hd9270-essential-airfryer-xl-2000-watts-22496387.html",
+  "link": "",
+  "confirmed": false
+ },
+ "bd8": {
+  "price": 4899,
+  "date": "2026-12-02",
+  "sku": "BL066HA304Q4BNAFAMZ",
+  "url": "https://www.jumia.com.eg/blackdecker-air-fryer-1700-watts-8l-saf80-b5-130091618.html",
+  "link": "",
+  "confirmed": false
+ },
+ "lenovo": {
+  "price": 47690,
+  "date": "2026-12-02",
+  "sku": "LE018CL2WPC3TNAFAMZ",
+  "url": "https://www.jumia.com.eg/lenovo-ideapad-slim-3-15irh10-core-i5-13420h-16g-ram-ddr5-5600-512g-nvme-15.3-wuxga-mouse-bag-2year-warranty-83k101esed-135126857.html",
+  "link": "https://jmia.io/ptxdrqH",
+  "confirmed": true
+ },
+ "victus": {
+  "price": 72999,
+  "date": "2026-12-02",
+  "sku": "HP431CL39W5OZNAFAMZ",
+  "url": "https://www.jumia.com.eg/hp-victus-15-fa2392tx-laptop-intel-coretm-i7-13620h-16gb-512gb-ssd-nvidia-geforce-rtxtm-4050-6gb-15.6-fhd-144hz-mica-silver-134451089.html",
+  "link": "https://jmia.io/LdIEidG",
+  "confirmed": true
+ },
+ "jbl520": {
+  "price": 2050,
+  "date": "2026-12-02",
+  "sku": "JB452EA39G51JNAFAMZ",
+  "url": "https://www.jumia.com.eg/jbl-jbl-wireless-headphones-tune-520bt-white-130186279.html",
+  "link": "",
+  "confirmed": false
+ }
+}
