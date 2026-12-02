@@ -1,22 +1,26 @@
-2026-12-02 updated 25/31 offers
-CHANGE iph17/noon: 72640 -> 72600
-CHANGE iph16/noon: 61918 -> 61549
-CHANGE a56/noon: 25305 -> 24805
-CHANGE a56/amazon: 26699 -> 25300
-CHANGE a16/noon: 11990 -> 11342
-CHANGE a16/amazon: 11499 -> 11800
-CHANGE note17/noon: 16554 -> 15150
+2026-12-02 updated 26/31 offers
+JUMIA iph17: 73100 affiliate link
+JUMIA iph16: 57499 no affiliate link yet
+JUMIA iph15: 54869 affiliate link
+JUMIA a56: 25999 affiliate link
+JUMIA a16: 9499 no affiliate link yet
+JUMIA note17: 15905 no affiliate link yet
+JUMIA tv50: 18199 no affiliate link yet
+JUMIA tv55: 20499 affiliate link
+JUMIA tosh55: 19499 no affiliate link yet
+JUMIA tosh50: 16499 affiliate link
+JUMIA lgw8: 20499 no affiliate link yet
+JUMIA toshw: 19087 no affiliate link yet
+JUMIA mideaac: 19999 no affiliate link yet
+JUMIA fry92: 6999 no affiliate link yet
+JUMIA bd8: 4899 no affiliate link yet
+JUMIA lenovo: 47690 affiliate link
+JUMIA victus: 72999 affiliate link
+JUMIA jbl520: 2050 no affiliate link yet
 SKIP note17/amazon: no_matching_listing (kept 16725)
-CHANGE tv50/amazon: 18999 -> 18475
 SKIP tv55/amazon: no_matching_listing (kept 19999)
-CHANGE tosh50/noon: 16799 -> 17499
 SKIP tosh50/amazon: no_matching_listing (kept 17499)
-CHANGE toshw/noon: 19874 -> 19819
 SKIP toshw/amazon: no_matching_listing (kept 19714)
 SKIP mideaac/noon: no_matching_listing (kept 21649)
-CHANGE fry92/noon: 7100 -> 7125
+CHANGE fry92/noon: 7199 -> 7125
 CHANGE fry120/amazon: 5670 -> 5670.24
-CHANGE bd8/amazon: 5549 -> 5497
-HOLD lenovo/noon: 50500 -> 37940 jump over 20%, kept old, check by hand [Lenovo IdeaPad Slim 3 15IRH10 Laptop With 15.3 Inch WUXGA (1]
-CHANGE lenovo/amazon: 42499 -> 38999
-CHANGE jbl520/amazon: 2030 -> 2199.99
