@@ -1,4 +1,4 @@
-2026-12-02 updated 26/31 offers
+2026-12-04 updated 24/31 offers
 JUMIA iph17: 73100 affiliate link
 JUMIA iph16: 57499 no affiliate link yet
 JUMIA iph15: 54869 affiliate link
@@ -17,10 +17,18 @@ JUMIA bd8: 4899 no affiliate link yet
 JUMIA lenovo: 47690 affiliate link
 JUMIA victus: 72999 affiliate link
 JUMIA jbl520: 2050 no affiliate link yet
+CHANGE iph15/noon: 53348 -> 51000
+CHANGE a56/noon: 24805 -> 24777
+CHANGE a16/noon: 11342 -> 10899
+SKIP a16/amazon: no_matching_listing (kept 11800)
 SKIP note17/amazon: no_matching_listing (kept 16725)
-SKIP tv55/amazon: no_matching_listing (kept 19999)
+HOLD tv55/amazon: 19999 -> 24999 jump over 25%, kept old, check by hand [Samsung 55 Inch Crystal UHD TV, U8000H, 4K, Crystal Processo]
 SKIP tosh50/amazon: no_matching_listing (kept 17499)
+CHANGE lgw8/noon: 21999 -> 21888
+CHANGE lgw8/amazon: 21999 -> 19890
 SKIP toshw/amazon: no_matching_listing (kept 19714)
 SKIP mideaac/noon: no_matching_listing (kept 21649)
-CHANGE fry92/noon: 7199 -> 7125
+CHANGE fry92/amazon: 7249 -> 6996.36
 CHANGE fry120/amazon: 5670 -> 5670.24
+CHANGE bd8/noon: 5549 -> 5449
+HOLD bd8/amazon: 6599 -> 9999 jump over 25%, kept old, check by hand [Black &amp; Decker 8L Air Fryer - 1700W Power, Spacious Bask]
