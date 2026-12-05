@@ -1,4 +1,4 @@
-2026-12-04 updated 24/31 offers
+2026-12-05 updated 9/31 offers
 JUMIA iph17: 73100 affiliate link
 JUMIA iph16: 57499 no affiliate link yet
 JUMIA iph15: 54869 affiliate link
@@ -17,18 +17,28 @@ JUMIA bd8: 4899 no affiliate link yet
 JUMIA lenovo: 47690 affiliate link
 JUMIA victus: 72999 affiliate link
 JUMIA jbl520: 2050 no affiliate link yet
-CHANGE iph15/noon: 53348 -> 51000
-CHANGE a56/noon: 24805 -> 24777
-CHANGE a16/noon: 11342 -> 10899
+CHANGE iph17/noon: 72600 -> 72628
+CHANGE iph15/noon: 51000 -> 51403
+CHANGE a56/amazon: 26000 -> 30980
 SKIP a16/amazon: no_matching_listing (kept 11800)
 SKIP note17/amazon: no_matching_listing (kept 16725)
+SKIP tv50/amazon: product_page_fetch_failed: HTTP Error 403: Forbidden (kept 21999)
 HOLD tv55/amazon: 19999 -> 24999 jump over 25%, kept old, check by hand [Samsung 55 Inch Crystal UHD TV, U8000H, 4K, Crystal Processo]
-SKIP tosh50/amazon: no_matching_listing (kept 17499)
-CHANGE lgw8/noon: 21999 -> 21888
-CHANGE lgw8/amazon: 21999 -> 19890
-SKIP toshw/amazon: no_matching_listing (kept 19714)
-SKIP mideaac/noon: no_matching_listing (kept 21649)
-CHANGE fry92/amazon: 7249 -> 6996.36
-CHANGE fry120/amazon: 5670 -> 5670.24
-CHANGE bd8/noon: 5549 -> 5449
-HOLD bd8/amazon: 6599 -> 9999 jump over 25%, kept old, check by hand [Black &amp; Decker 8L Air Fryer - 1700W Power, Spacious Bask]
+SKIP tosh55/noon: fetch_failed: HTTP Error 403: Forbidden (kept 19499)
+SKIP tosh50/noon: fetch_failed: HTTP Error 403: Forbidden (kept 17499)
+SKIP tosh50/amazon: fetch_failed: HTTP Error 403: Forbidden (kept 17499)
+SKIP lgw8/noon: fetch_failed: HTTP Error 403: Forbidden (kept 21888)
+SKIP lgw8/amazon: fetch_failed: HTTP Error 403: Forbidden (kept 19890)
+SKIP toshw/noon: fetch_failed: HTTP Error 403: Forbidden (kept 19819)
+SKIP toshw/amazon: fetch_failed: HTTP Error 403: Forbidden (kept 19714)
+SKIP mideaac/noon: fetch_failed: HTTP Error 403: Forbidden (kept 21649)
+SKIP fry92/noon: fetch_failed: HTTP Error 403: Forbidden (kept 7125)
+SKIP fry92/amazon: fetch_failed: HTTP Error 403: Forbidden (kept 6996)
+SKIP fry120/amazon: fetch_failed: HTTP Error 403: Forbidden (kept 5670)
+SKIP bd8/noon: fetch_failed: HTTP Error 403: Forbidden (kept 5449)
+SKIP bd8/amazon: fetch_failed: HTTP Error 403: Forbidden (kept 6599)
+SKIP lenovo/noon: fetch_failed: HTTP Error 403: Forbidden (kept 41999)
+SKIP lenovo/amazon: fetch_failed: HTTP Error 403: Forbidden (kept 42499)
+SKIP victus/noon: fetch_failed: HTTP Error 403: Forbidden (kept 73640)
+SKIP jbl520/noon: fetch_failed: HTTP Error 403: Forbidden (kept 2200)
+SKIP jbl520/amazon: fetch_failed: HTTP Error 403: Forbidden (kept 2688)
