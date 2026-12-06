@@ -1,4 +1,4 @@
-2026-12-06 updated 0/31 offers
+2026-12-06 updated 0/17 offers
 JUMIA iph17: 73100 affiliate link
 JUMIA iph16: 57499 no affiliate link yet
 JUMIA iph15: 54869 affiliate link
@@ -19,32 +19,18 @@ JUMIA victus: 72999 affiliate link
 JUMIA jbl520: 2050 no affiliate link yet
 SKIP iph17/noon: fetch_failed: HTTP Error 403: Forbidden (kept 72628)
 SKIP iph16/noon: fetch_failed: HTTP Error 403: Forbidden (kept 61549)
-SKIP iph16/amazon: fetch_failed: HTTP Error 403: Forbidden (kept 63500)
 SKIP iph15/noon: fetch_failed: HTTP Error 403: Forbidden (kept 51403)
 SKIP a56/noon: fetch_failed: HTTP Error 403: Forbidden (kept 24777)
-SKIP a56/amazon: fetch_failed: HTTP Error 403: Forbidden (kept 30980)
 SKIP a16/noon: fetch_failed: HTTP Error 403: Forbidden (kept 10899)
-SKIP a16/amazon: fetch_failed: HTTP Error 403: Forbidden (kept 11800)
 SKIP note17/noon: fetch_failed: HTTP Error 403: Forbidden (kept 15150)
-SKIP note17/amazon: fetch_failed: HTTP Error 403: Forbidden (kept 16725)
 SKIP tv50/noon: fetch_failed: HTTP Error 403: Forbidden (kept 19300)
-SKIP tv50/amazon: fetch_failed: HTTP Error 403: Forbidden (kept 21999)
-SKIP tv55/amazon: fetch_failed: HTTP Error 403: Forbidden (kept 19999)
 SKIP tosh55/noon: fetch_failed: HTTP Error 403: Forbidden (kept 19499)
 SKIP tosh50/noon: fetch_failed: HTTP Error 403: Forbidden (kept 17499)
-SKIP tosh50/amazon: fetch_failed: HTTP Error 403: Forbidden (kept 17499)
 SKIP lgw8/noon: fetch_failed: HTTP Error 403: Forbidden (kept 21888)
-SKIP lgw8/amazon: fetch_failed: HTTP Error 403: Forbidden (kept 19890)
 SKIP toshw/noon: fetch_failed: HTTP Error 403: Forbidden (kept 19819)
-SKIP toshw/amazon: fetch_failed: HTTP Error 403: Forbidden (kept 19714)
 SKIP mideaac/noon: fetch_failed: HTTP Error 403: Forbidden (kept 21649)
 SKIP fry92/noon: fetch_failed: HTTP Error 403: Forbidden (kept 7125)
-SKIP fry92/amazon: fetch_failed: HTTP Error 403: Forbidden (kept 6996)
-SKIP fry120/amazon: fetch_failed: HTTP Error 403: Forbidden (kept 5670)
 SKIP bd8/noon: fetch_failed: HTTP Error 403: Forbidden (kept 5449)
-SKIP bd8/amazon: fetch_failed: HTTP Error 403: Forbidden (kept 6599)
 SKIP lenovo/noon: fetch_failed: HTTP Error 403: Forbidden (kept 41999)
-SKIP lenovo/amazon: fetch_failed: HTTP Error 403: Forbidden (kept 42499)
 SKIP victus/noon: fetch_failed: HTTP Error 403: Forbidden (kept 73640)
 SKIP jbl520/noon: fetch_failed: HTTP Error 403: Forbidden (kept 2200)
-SKIP jbl520/amazon: fetch_failed: HTTP Error 403: Forbidden (kept 2688)
