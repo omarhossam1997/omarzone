@@ -1,4 +1,4 @@
-2026-12-06 updated 0/17 offers [playwright]
+2026-12-06 updated 16/17 offers [scraperapi,playwright]
 JUMIA iph17: 73100 affiliate link
 JUMIA iph16: 57499 no affiliate link yet
 JUMIA iph15: 54869 affiliate link
@@ -17,32 +17,11 @@ JUMIA bd8: 4899 no affiliate link yet
 JUMIA lenovo: 47690 affiliate link
 JUMIA victus: 72999 affiliate link
 JUMIA jbl520: 2050 no affiliate link yet
-SKIP iph17/noon: fetch_failed: playwright failed: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.noon. (kept 72628)
-SKIP iph16/noon: fetch_failed: playwright failed: Cannot switch to a different thread
-	Current:  <greenlet.gree (kept 61549)
-SKIP iph15/noon: fetch_failed: playwright failed: Cannot switch to a different thread
-	Current:  <greenlet.gree (kept 51403)
-SKIP a56/noon: fetch_failed: playwright failed: Cannot switch to a different thread
-	Current:  <greenlet.gree (kept 24777)
-SKIP a16/noon: fetch_failed: playwright failed: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.noon. (kept 10899)
-SKIP note17/noon: fetch_failed: playwright failed: Cannot switch to a different thread
-	Current:  <greenlet.gree (kept 15150)
-SKIP tv50/noon: fetch_failed: playwright failed: Cannot switch to a different thread
-	Current:  <greenlet.gree (kept 19300)
-SKIP tosh55/noon: fetch_failed: playwright failed: Cannot switch to a different thread
-	Current:  <greenlet.gree (kept 19499)
-SKIP tosh50/noon: fetch_failed: playwright failed: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.noon. (kept 17499)
-SKIP lgw8/noon: fetch_failed: playwright failed: Cannot switch to a different thread
-	Current:  <greenlet.gree (kept 21888)
-SKIP toshw/noon: fetch_failed: playwright failed: Cannot switch to a different thread
-	Current:  <greenlet.gree (kept 19819)
-SKIP mideaac/noon: fetch_failed: playwright failed: Cannot switch to a different thread
-	Current:  <greenlet.gree (kept 21649)
-SKIP fry92/noon: fetch_failed: playwright failed: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.noon. (kept 7125)
-SKIP bd8/noon: fetch_failed: playwright failed: Cannot switch to a different thread
-	Current:  <greenlet.gree (kept 5449)
-SKIP lenovo/noon: fetch_failed: playwright failed: Cannot switch to a different thread
-	Current:  <greenlet.gree (kept 41999)
-SKIP victus/noon: fetch_failed: playwright failed: Cannot switch to a different thread
-	Current:  <greenlet.gree (kept 73640)
-SKIP jbl520/noon: fetch_failed: playwright failed: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www.noon. (kept 2200)
+CHANGE iph17/noon: 72628 -> 72629
+CHANGE a56/noon: 24777 -> 24775
+CHANGE tv50/noon: 19300 -> 19680
+CHANGE tosh50/noon: 17499 -> 18999
+CHANGE lgw8/noon: 21888 -> 21799
+SKIP mideaac/noon: no_matching_listing (kept 21649)
+CHANGE fry92/noon: 7125 -> 7249
+CHANGE jbl520/noon: 2200 -> 2188
