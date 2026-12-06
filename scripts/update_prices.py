@@ -3,8 +3,10 @@
 
 Reads/writes the RAW data block inside index.html. Key comes from env SCRAPERAPI_KEY.
 
-Fetching: with SCRAPERAPI_KEY set the script goes through ScraperAPI. With no key it fetches
-noon.com directly with browser headers (free, no proxy). Either way a failed fetch only skips.
+Fetching: three modes, picked by FETCH_MODE (playwright | scraperapi | direct). Default is
+playwright when the module is installed, otherwise scraperapi when a key is set, otherwise direct.
+Playwright drives a real headless Chromium, which is what gets past noon's Akamai bot protection.
+Either way a failed fetch only skips that offer.
 
 Amazon: AMAZON_PRICES is False on purpose. amazon.eg Associates policy (updated 14 Apr 2026)
 allows Amazon prices only from Amazon-served links or the PA/Creators API, and bars price
@@ -13,7 +15,7 @@ every amazon offer's price as null, so no scraped Amazon price can reach the pag
 
 Safety rules: only updates offers that already exist; skips a store if the fetch fails or no
 listing matches; rejects jumps over 25% (keeps old price, logs it); never invents prices."""
-import os, re, sys, json, time, datetime, urllib.parse, urllib.request, urllib.error
+import os, re, sys, json, time, datetime, threading, urllib.parse, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 
 KEY = os.environ.get("SCRAPERAPI_KEY", "")
@@ -60,10 +62,62 @@ HEADERS = {
     "Cache-Control": "no-cache",
 }
 
+def _has_playwright():
+    try:
+        import playwright.sync_api  # noqa: F401
+        return True
+    except Exception:
+        return False
+
+MODE = (os.environ.get("FETCH_MODE", "").strip().lower()
+        or ("playwright" if _has_playwright() else ("scraperapi" if KEY else "direct")))
+
+_pw_lock = threading.Lock()
+_pw = {}
+
+def _pw_page_html(url):
+    """One shared headless Chromium for the whole run. The sync API is not thread-safe, so the
+    lock serialises the pages; a run is 17 pages, about a minute."""
+    from playwright.sync_api import sync_playwright
+    with _pw_lock:
+        if "browser" not in _pw:
+            _pw["pw"] = sync_playwright().start()
+            _pw["browser"] = _pw["pw"].chromium.launch(args=["--no-sandbox", "--disable-dev-shm-usage"])
+            _pw["ctx"] = _pw["browser"].new_context(
+                user_agent=HEADERS["User-Agent"], locale="en-EG",
+                viewport={"width": 1366, "height": 900})
+        page = _pw["ctx"].new_page()
+        try:
+            page.goto(url, wait_until="domcontentloaded", timeout=60000)
+            try:
+                page.wait_for_selector('[data-qa="plp-product-box-name"]', timeout=20000)
+            except Exception:
+                pass                      # an empty search is a result too; the parser decides
+            return page.content()
+        finally:
+            page.close()
+
+def close_browser():
+    if "browser" in _pw:
+        try: _pw["browser"].close()
+        except Exception: pass
+        try: _pw["pw"].stop()
+        except Exception: pass
+        _pw.clear()
+
 def fetch(url, html_out=True):
-    """ScraperAPI when a key is set, direct otherwise. On an HTTP error keep the response body:
-    the body is what says whether a 403 is a plan limit, a bot challenge or a bad key."""
-    if KEY:
+    """Playwright, ScraperAPI or direct, per MODE. On an HTTP error keep the response body: the
+    body is what says whether a 403 is a plan limit, a bot challenge or a bad key."""
+    if MODE == "playwright":
+        last = None
+        for attempt in range(2):
+            try:
+                return _pw_page_html(url)
+            except Exception as e:
+                last = e
+                time.sleep(3)
+        raise RuntimeError("playwright failed: " + str(last)[:200])
+    if MODE == "scraperapi" and KEY:
         target = "https://api.scraperapi.com/?" + urllib.parse.urlencode({"api_key": KEY, "url": url})
         req = urllib.request.Request(target)
     else:
@@ -145,7 +199,8 @@ def ar_digits(s): return s.translate(str.maketrans("0123456789", "٠١٢٣٤٥٦
 MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"]
 
 def main():
-    mode = "scraperapi" if KEY else "direct"
+    mode = MODE
+    print(f"mode={MODE}")
     s = open(HTML, encoding="utf8").read()
     m = re.search(r"/\*DATA_START\*/\s*var RAW=(\[.*?\]);\s*/\*DATA_END\*/", s, re.S)
     raw = json.loads(m.group(1))
@@ -193,6 +248,7 @@ def main():
     summary = f"{today} updated {updated}/{len(tasks)} offers [{mode}]\n" + "\n".join(log)
     open(os.path.join(os.path.dirname(HTML), "last-run.txt"), "w", encoding="utf8").write(summary + "\n")
     print(summary)
+    close_browser()
     if updated == 0 and tasks: sys.exit(1)   # makes the GitHub run show red when everything failed
 
 if __name__ == "__main__": main()
