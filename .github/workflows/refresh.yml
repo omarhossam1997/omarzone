@@ -19,7 +19,7 @@ jobs:
           SCRAPERAPI_KEY: ${{ secrets.SCRAPERAPI_KEY }}
         run: python scripts/update_prices.py
       - name: Save changes
-        if: always()
+        if: success()        # a failed refresh must not push: no commit, no fresh-looking date
         run: |
           git config user.name "price-bot"
           git config user.email "price-bot@users.noreply.github.com"
