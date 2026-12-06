@@ -1,4 +1,4 @@
-2026-12-05 updated 9/31 offers
+2026-12-06 updated 0/31 offers
 JUMIA iph17: 73100 affiliate link
 JUMIA iph16: 57499 no affiliate link yet
 JUMIA iph15: 54869 affiliate link
@@ -17,13 +17,19 @@ JUMIA bd8: 4899 no affiliate link yet
 JUMIA lenovo: 47690 affiliate link
 JUMIA victus: 72999 affiliate link
 JUMIA jbl520: 2050 no affiliate link yet
-CHANGE iph17/noon: 72600 -> 72628
-CHANGE iph15/noon: 51000 -> 51403
-CHANGE a56/amazon: 26000 -> 30980
-SKIP a16/amazon: no_matching_listing (kept 11800)
-SKIP note17/amazon: no_matching_listing (kept 16725)
-SKIP tv50/amazon: product_page_fetch_failed: HTTP Error 403: Forbidden (kept 21999)
-HOLD tv55/amazon: 19999 -> 24999 jump over 25%, kept old, check by hand [Samsung 55 Inch Crystal UHD TV, U8000H, 4K, Crystal Processo]
+SKIP iph17/noon: fetch_failed: HTTP Error 403: Forbidden (kept 72628)
+SKIP iph16/noon: fetch_failed: HTTP Error 403: Forbidden (kept 61549)
+SKIP iph16/amazon: fetch_failed: HTTP Error 403: Forbidden (kept 63500)
+SKIP iph15/noon: fetch_failed: HTTP Error 403: Forbidden (kept 51403)
+SKIP a56/noon: fetch_failed: HTTP Error 403: Forbidden (kept 24777)
+SKIP a56/amazon: fetch_failed: HTTP Error 403: Forbidden (kept 30980)
+SKIP a16/noon: fetch_failed: HTTP Error 403: Forbidden (kept 10899)
+SKIP a16/amazon: fetch_failed: HTTP Error 403: Forbidden (kept 11800)
+SKIP note17/noon: fetch_failed: HTTP Error 403: Forbidden (kept 15150)
+SKIP note17/amazon: fetch_failed: HTTP Error 403: Forbidden (kept 16725)
+SKIP tv50/noon: fetch_failed: HTTP Error 403: Forbidden (kept 19300)
+SKIP tv50/amazon: fetch_failed: HTTP Error 403: Forbidden (kept 21999)
+SKIP tv55/amazon: fetch_failed: HTTP Error 403: Forbidden (kept 19999)
 SKIP tosh55/noon: fetch_failed: HTTP Error 403: Forbidden (kept 19499)
 SKIP tosh50/noon: fetch_failed: HTTP Error 403: Forbidden (kept 17499)
 SKIP tosh50/amazon: fetch_failed: HTTP Error 403: Forbidden (kept 17499)
