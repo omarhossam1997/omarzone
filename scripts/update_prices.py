@@ -69,8 +69,14 @@ def _has_playwright():
     except Exception:
         return False
 
-MODE = (os.environ.get("FETCH_MODE", "").strip().lower()
-        or ("playwright" if _has_playwright() else ("scraperapi" if KEY else "direct")))
+# FETCH_MODE may be a list, tried in order: "scraperapi,playwright" means use the paid key while
+# it works and drop to the free browser when it does not.
+MODE_SPEC = os.environ.get("FETCH_MODE", "").strip().lower()
+if MODE_SPEC:
+    MODES = [m.strip() for m in MODE_SPEC.split(",") if m.strip()]
+else:
+    MODES = ["playwright"] if _has_playwright() else (["scraperapi"] if KEY else ["direct"])
+MODE = ",".join(MODES)
 
 _pw_lock = threading.Lock()
 _pw = {}
@@ -116,30 +122,15 @@ def close_browser():
         except Exception: pass
         _pw.clear()
 
-def fetch(url, html_out=True):
-    """Playwright, ScraperAPI or direct, per MODE. On an HTTP error keep the response body: the
-    body is what says whether a 403 is a plan limit, a bot challenge or a bad key."""
-    if MODE == "playwright":
-        last = None
-        for attempt in range(3):
-            try:
-                return _pw_page_html(url)
-            except Exception as e:
-                last = e
-                if attempt == 1:          # last resort: a fresh browser with HTTP/2 turned off
-                    close_browser()
-                    with _pw_lock:
-                        try:
-                            _pw_start(disable_http2=True)
-                        except Exception as e2:
-                            last = e2
-                time.sleep(2)
-        raise RuntimeError("playwright failed: " + str(last)[:200])
-    if MODE == "scraperapi" and KEY:
+def _fetch_http(url, via_key):
+    """Plain HTTP, either through ScraperAPI or straight at noon. On an HTTP error keep the
+    response body: the body is what says whether a 403 is a plan limit, a bot challenge or a bad key."""
+    if via_key:
         target = "https://api.scraperapi.com/?" + urllib.parse.urlencode({"api_key": KEY, "url": url})
         req = urllib.request.Request(target)
     else:
         req = urllib.request.Request(url, headers=HEADERS)
+    err = "no attempt made"
     for attempt in range(2):
         try:
             with urllib.request.urlopen(req, timeout=100) as r:
@@ -155,6 +146,41 @@ def fetch(url, html_out=True):
             err = str(e)
             time.sleep(3)
     raise RuntimeError(err)
+
+def _fetch_playwright(url):
+    last = None
+    for attempt in range(3):
+        try:
+            return _pw_page_html(url)
+        except Exception as e:
+            last = e
+            if attempt == 1:          # last resort: a fresh browser with HTTP/2 turned off
+                close_browser()
+                with _pw_lock:
+                    try:
+                        _pw_start(disable_http2=True)
+                    except Exception as e2:
+                        last = e2
+            time.sleep(2)
+    raise RuntimeError("playwright failed: " + str(last)[:200])
+
+def fetch(url, html_out=True):
+    """Try each mode in MODES until one returns a page. A mode that raises just hands over to
+    the next one, so a dead ScraperAPI key falls through to the browser instead of failing the run."""
+    last = None
+    for m in MODES:
+        try:
+            if m == "playwright":
+                return _fetch_playwright(url)
+            if m == "scraperapi":
+                if not KEY:
+                    last = RuntimeError("scraperapi: SCRAPERAPI_KEY is not set")
+                    continue
+                return _fetch_http(url, True)
+            return _fetch_http(url, False)
+        except Exception as e:
+            last = e
+    raise RuntimeError("all fetch modes failed: " + str(last)[:200])
 
 def parse_noon(h):
     out = []
@@ -245,7 +271,7 @@ def main():
     if os.environ.get("SKIP_FETCH"): tasks, results = [], []
     else:
         tasks = [(p, st) for p in raw for st in STORES if st in p["offers"] and (not os.environ.get("ONLY") or p["id"] in os.environ["ONLY"].split(","))]
-        workers = 1 if MODE == "playwright" else 4   # sync Playwright must stay on one thread
+        workers = 1 if "playwright" in MODES else 4   # sync Playwright must stay on one thread
         with ThreadPoolExecutor(workers) as ex: results = list(ex.map(job, tasks))
     for pid, st, status, hit in results:
         p = byid[pid]; old = p["offers"][st][0]
