@@ -6,20 +6,28 @@ on:
   workflow_dispatch: {}       # lets you press "Run workflow" by hand
 permissions:
   contents: write
+concurrency:
+  group: refresh-prices
+  cancel-in-progress: false
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Update Noon prices (Amazon prices stay off)
+      - name: Install headless Chromium
+        run: |
+          python -m pip install --quiet playwright
+          python -m playwright install --with-deps chromium
+      - name: Update Noon prices (headless Chromium)
         env:
-          SCRAPERAPI_KEY: ${{ secrets.SCRAPERAPI_KEY }}
+          FETCH_MODE: playwright
         run: python scripts/update_prices.py
       - name: Save changes
-        if: success()        # a failed refresh must not push: no commit, no fresh-looking date
+        if: always()        # always publish the log; index.html only changes when a price really updated
         run: |
           git config user.name "price-bot"
           git config user.email "price-bot@users.noreply.github.com"
