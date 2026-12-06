@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
-"""Daily price refresh for Noon and Amazon.eg (Jumia stays manual).
+"""Daily price refresh for Noon Egypt (Jumia stays manual, Amazon prices are off).
+
 Reads/writes the RAW data block inside index.html. Key comes from env SCRAPERAPI_KEY.
+
+Amazon: AMAZON_PRICES is False on purpose. amazon.eg Associates policy (updated 14 Apr 2026)
+allows Amazon prices only from Amazon-served links or the PA/Creators API, and bars price
+tracking/alerting sites. While it is False this script never fetches an Amazon price and keeps
+every amazon offer's price as null, so no scraped Amazon price can reach the page.
+
 Safety rules: only updates offers that already exist; skips a store if the fetch fails or no
 listing matches; rejects jumps over 25% (keeps old price, logs it); never invents prices."""
 import os, re, sys, json, time, datetime, urllib.parse, urllib.request
@@ -9,6 +16,7 @@ from concurrent.futures import ThreadPoolExecutor
 KEY = os.environ.get("SCRAPERAPI_KEY", "")
 HTML = os.path.join(os.path.dirname(__file__), "..", os.environ.get("TARGET", "index.html"))
 MAX_JUMP = 0.25
+AMAZON_PRICES = False   # keep False: no Amazon prices on this site unless Amazon clears it
 BAD = ["remote","controller","case","cover","protector","charger","strap","refurb","renewed","used",
        "bundle","pack of","screen guard","accessor","skin","sleeve","holder","adapter","cable","filter",
        "replacement","spare","usa version","e-sim only","esim only","grade","bracket","mount"]
@@ -77,10 +85,9 @@ def parse_amazon(h):
         if title.strip() and p: out.append((re.sub(r"\s+", " ", title).strip(), float(p.group(1).replace(",", "")), a.group(1) if a else ""))
     return out
 
-STORES = {
-  "noon": ("https://www.noon.com/egypt-en/search/?q=", parse_noon),
-  "amazon": ("https://www.amazon.eg/s?k=", parse_amazon),
-}
+STORES = {"noon": ("https://www.noon.com/egypt-en/search/?q=", parse_noon)}
+if AMAZON_PRICES:
+    STORES["amazon"] = ("https://www.amazon.eg/s?k=", parse_amazon)
 
 def job(args):
     p, st = args
@@ -122,6 +129,15 @@ def main():
     today = datetime.date.today()
     byid = {p["id"]: p for p in raw}
     log, updated = [], 0
+
+    # Amazon stays a link-only slot: no price is ever written while AMAZON_PRICES is False.
+    if not AMAZON_PRICES:
+        for p in raw:
+            a = p["offers"].get("amazon")
+            if a and a[0] is not None:
+                p["offers"]["amazon"] = [None] + list(a[1:])
+                log.append(f"AMAZON {p['id']}: price cleared (policy: no Amazon prices on this site)")
+
     # Jumia is not fetched automatically: prices, product links and affiliate short links come from jumia.json (edited by hand)
     jpath = os.path.join(os.path.dirname(HTML), "jumia.json")
     if os.path.exists(jpath):
