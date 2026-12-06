@@ -75,17 +75,28 @@ MODE = (os.environ.get("FETCH_MODE", "").strip().lower()
 _pw_lock = threading.Lock()
 _pw = {}
 
-def _pw_page_html(url):
-    """One shared headless Chromium for the whole run. The sync API is not thread-safe, so the
-    lock serialises the pages; a run is 17 pages, about a minute."""
+def _pw_start(disable_http2=False):
+    """Real Chromium, dressed like a person. Playwright leaves navigator.webdriver = true, which
+    noon's Akamai bot manager reads, so we mask it and set a normal locale and timezone."""
     from playwright.sync_api import sync_playwright
+    args = ["--no-sandbox", "--disable-dev-shm-usage", "--disable-blink-features=AutomationControlled"]
+    if disable_http2:
+        args.append("--disable-http2")     # workaround for ERR_HTTP2_PROTOCOL_ERROR resets
+    _pw["pw"] = sync_playwright().start()
+    _pw["browser"] = _pw["pw"].chromium.launch(args=args)
+    _pw["ctx"] = _pw["browser"].new_context(
+        user_agent=HEADERS["User-Agent"], locale="en-EG", timezone_id="Africa/Cairo",
+        viewport={"width": 1366, "height": 900},
+        extra_http_headers={"Accept-Language": "en-EG,en;q=0.9,ar;q=0.8"})
+    _pw["ctx"].add_init_script(
+        "Object.defineProperty(navigator,'webdriver',{get:()=>undefined});")
+
+def _pw_page_html(url):
+    """Must be called from ONE thread only: the sync API is bound to the thread that started it.
+    main() keeps playwright runs on a single-worker pool for exactly this reason."""
     with _pw_lock:
         if "browser" not in _pw:
-            _pw["pw"] = sync_playwright().start()
-            _pw["browser"] = _pw["pw"].chromium.launch(args=["--no-sandbox", "--disable-dev-shm-usage"])
-            _pw["ctx"] = _pw["browser"].new_context(
-                user_agent=HEADERS["User-Agent"], locale="en-EG",
-                viewport={"width": 1366, "height": 900})
+            _pw_start()
         page = _pw["ctx"].new_page()
         try:
             page.goto(url, wait_until="domcontentloaded", timeout=60000)
@@ -110,12 +121,19 @@ def fetch(url, html_out=True):
     body is what says whether a 403 is a plan limit, a bot challenge or a bad key."""
     if MODE == "playwright":
         last = None
-        for attempt in range(2):
+        for attempt in range(3):
             try:
                 return _pw_page_html(url)
             except Exception as e:
                 last = e
-                time.sleep(3)
+                if attempt == 1:          # last resort: a fresh browser with HTTP/2 turned off
+                    close_browser()
+                    with _pw_lock:
+                        try:
+                            _pw_start(disable_http2=True)
+                        except Exception as e2:
+                            last = e2
+                time.sleep(2)
         raise RuntimeError("playwright failed: " + str(last)[:200])
     if MODE == "scraperapi" and KEY:
         target = "https://api.scraperapi.com/?" + urllib.parse.urlencode({"api_key": KEY, "url": url})
@@ -227,7 +245,8 @@ def main():
     if os.environ.get("SKIP_FETCH"): tasks, results = [], []
     else:
         tasks = [(p, st) for p in raw for st in STORES if st in p["offers"] and (not os.environ.get("ONLY") or p["id"] in os.environ["ONLY"].split(","))]
-        with ThreadPoolExecutor(4) as ex: results = list(ex.map(job, tasks))
+        workers = 1 if MODE == "playwright" else 4   # sync Playwright must stay on one thread
+        with ThreadPoolExecutor(workers) as ex: results = list(ex.map(job, tasks))
     for pid, st, status, hit in results:
         p = byid[pid]; old = p["offers"][st][0]
         if status != "ok": log.append(f"SKIP {pid}/{st}: {status} (kept {old:g})"); continue
