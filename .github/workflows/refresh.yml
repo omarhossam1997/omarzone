@@ -18,13 +18,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install headless Chromium
+      - name: Install headless Chromium (fallback if the key stops working)
         run: |
           python -m pip install --quiet playwright
           python -m playwright install --with-deps chromium
-      - name: Update Noon prices (headless Chromium)
+      - name: Update Noon prices (ScraperAPI first, Chromium as fallback)
         env:
-          FETCH_MODE: playwright
+          SCRAPERAPI_KEY: ${{ secrets.SCRAPERAPI_KEY }}
+          FETCH_MODE: scraperapi,playwright
         run: python scripts/update_prices.py
       - name: Save changes
         if: always()        # always publish the log; index.html only changes when a price really updated
