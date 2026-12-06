@@ -3,6 +3,9 @@
 
 Reads/writes the RAW data block inside index.html. Key comes from env SCRAPERAPI_KEY.
 
+Fetching: with SCRAPERAPI_KEY set the script goes through ScraperAPI. With no key it fetches
+noon.com directly with browser headers (free, no proxy). Either way a failed fetch only skips.
+
 Amazon: AMAZON_PRICES is False on purpose. amazon.eg Associates policy (updated 14 Apr 2026)
 allows Amazon prices only from Amazon-served links or the PA/Creators API, and bars price
 tracking/alerting sites. While it is False this script never fetches an Amazon price and keeps
@@ -10,7 +13,7 @@ every amazon offer's price as null, so no scraped Amazon price can reach the pag
 
 Safety rules: only updates offers that already exist; skips a store if the fetch fails or no
 listing matches; rejects jumps over 25% (keeps old price, logs it); never invents prices."""
-import os, re, sys, json, time, datetime, urllib.parse, urllib.request
+import os, re, sys, json, time, datetime, urllib.parse, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 
 KEY = os.environ.get("SCRAPERAPI_KEY", "")
@@ -50,12 +53,32 @@ def title_matches(q, title):
         if s in head and s not in qset: return False
     return True
 
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "en-EG,en;q=0.9,ar;q=0.8",
+    "Cache-Control": "no-cache",
+}
+
 def fetch(url, html_out=True):
-    api = "https://api.scraperapi.com/?" + urllib.parse.urlencode({"api_key": KEY, "url": url})
+    """ScraperAPI when a key is set, direct otherwise. On an HTTP error keep the response body:
+    the body is what says whether a 403 is a plan limit, a bot challenge or a bad key."""
+    if KEY:
+        target = "https://api.scraperapi.com/?" + urllib.parse.urlencode({"api_key": KEY, "url": url})
+        req = urllib.request.Request(target)
+    else:
+        req = urllib.request.Request(url, headers=HEADERS)
     for attempt in range(2):
         try:
-            with urllib.request.urlopen(api, timeout=100) as r:
+            with urllib.request.urlopen(req, timeout=100) as r:
                 return r.read().decode("utf8", "ignore")
+        except urllib.error.HTTPError as e:
+            body = ""
+            try: body = e.read().decode("utf8", "ignore")
+            except Exception: pass
+            body = " ".join(body.split())[:200]
+            err = f"HTTP {e.code}: {body}" if body else f"HTTP {e.code}: {e.reason}"
+            time.sleep(3)
         except Exception as e:
             err = str(e)
             time.sleep(3)
@@ -122,7 +145,7 @@ def ar_digits(s): return s.translate(str.maketrans("0123456789", "٠١٢٣٤٥٦
 MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"]
 
 def main():
-    if not KEY: sys.exit("SCRAPERAPI_KEY missing")
+    mode = "scraperapi" if KEY else "direct"
     s = open(HTML, encoding="utf8").read()
     m = re.search(r"/\*DATA_START\*/\s*var RAW=(\[.*?\]);\s*/\*DATA_END\*/", s, re.S)
     raw = json.loads(m.group(1))
@@ -159,13 +182,15 @@ def main():
         p["offers"][st] = [round(price), p["offers"][st][1], today.isoformat()] + ([asin] if asin else [])
         if price != old: log.append(f"CHANGE {pid}/{st}: {old:g} -> {price:g}")
         updated += 1
-    if updated or log:
+    # Only touch the page when at least one offer was really refreshed. A day where every fetch
+    # fails must not move ASOF forward: the date on the site is a claim about the prices.
+    if updated:
         block = "/*DATA_START*/ var RAW=" + json.dumps(raw, ensure_ascii=False, separators=(",", ":")) + "; /*DATA_END*/"
         s = s[:m.start()] + block + s[m.end():]
         asof = ar_digits(f"{today.day} {MONTHS[today.month-1]} {today.year}")
         s = re.sub(r'var ASOF="[^"]*"', f'var ASOF="{asof}"', s, 1)
         open(HTML, "w", encoding="utf8").write(s)
-    summary = f"{today} updated {updated}/{len(tasks)} offers\n" + "\n".join(log)
+    summary = f"{today} updated {updated}/{len(tasks)} offers [{mode}]\n" + "\n".join(log)
     open(os.path.join(os.path.dirname(HTML), "last-run.txt"), "w", encoding="utf8").write(summary + "\n")
     print(summary)
     if updated == 0 and tasks: sys.exit(1)   # makes the GitHub run show red when everything failed
