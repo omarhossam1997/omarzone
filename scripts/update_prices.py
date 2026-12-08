@@ -1,164 +1,293 @@
-<!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>omarzone - قارن أسعار نون وجوميا وأمازون مصر والسعودية والإمارات</title>
-<meta name="description" content="قارن سعر نفس المنتج على نون وجوميا وأمازون في مصر والسعودية والإمارات، بأسعار حقيقية مسجلة يوميًا.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>html,body{margin:0;padding:0;background:#f4f6f9}body{min-height:100vh}</style>
-</head><body>
-<style>#ahsan{font-family:Cairo,inherit,sans-serif;line-height:1.5;direction:rtl;text-align:right; --bg:#f4f6f9; --card:#ffffff; --text:#141a24; --muted:#5b6676; --line:#e4e9f0; --brand:#0e7a5f; --brand-soft:#e3f4ef; --accent:#e85d3d; --gold:#c98a00; --best-bg:#e9f9f1; --best-border:#1fae7d; --shadow:0 2px 10px rgba(15,30,50,.07); --shadow-lg:0 10px 30px rgba(15,30,50,.12); --chip:#eef2f7; }#ahsan[data-theme="dark"]{ --bg:#0e1218; --card:#171e28; --text:#eef2f7; --muted:#98a4b5; --line:#26303e; --brand:#2fbf98; --brand-soft:#123c32; --accent:#ff7a5c; --gold:#f2b23e; --best-bg:#0f3527; --best-border:#2fbf98; --shadow:0 2px 10px rgba(0,0,0,.35); --shadow-lg:0 10px 30px rgba(0,0,0,.5); --chip:#1f2833; }#ahsan *{margin:0;padding:0;box-sizing:border-box}#ahsan{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);transition:background .25s,color .25s}#ahsan a{color:inherit;text-decoration:none}#ahsan button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}#ahsan img{max-width:100%}#ahsan .wrap{max-width:1100px;margin:0 auto;padding:0 16px}#ahsan header{position:relative;z-index:5;background:var(--card);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}#ahsan .nav{display:flex;align-items:center;gap:18px;padding:12px 0}#ahsan .logo{font-size:22px;font-weight:900;color:var(--brand);display:flex;align-items:center;gap:8px;white-space:nowrap}#ahsan .logo .tag{background:var(--brand);color:#fff;font-size:11px;font-weight:700;border-radius:6px;padding:2px 8px}#ahsan nav.links{display:flex;gap:18px;font-weight:700;font-size:14px;color:var(--muted);margin-inline-start:8px}#ahsan nav.links a:hover{color:var(--brand)}#ahsan .spacer{flex:1}#ahsan .theme-btn,#ahsan .login-btn{border:1px solid var(--line);border-radius:10px;padding:7px 14px;font-weight:700;font-size:13px;background:var(--chip)}#ahsan .login-btn{background:var(--brand);color:#fff;border-color:var(--brand)}#ahsan .hero{background:linear-gradient(135deg,var(--brand) 0%,#0a5c48 100%);color:#fff;padding:56px 0 64px;text-align:center}#ahsan .hero h1{font-size:34px;font-weight:900;margin-bottom:10px}#ahsan .hero p{opacity:.92;font-size:16px;margin-bottom:26px}#ahsan .searchbar{max-width:640px;margin:0 auto;display:flex;background:#fff;border-radius:14px;overflow:hidden;box-shadow:var(--shadow-lg)}#ahsan .searchbar input{flex:1;border:none;outline:none;padding:15px 18px;font-size:16px;font-family:inherit;color:#141a24}#ahsan .searchbar button{background:var(--accent);color:#fff;font-weight:800;font-size:16px;padding:0 28px}#ahsan .cats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}#ahsan .cats button{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 16px;font-size:13px;font-weight:700}#ahsan .cats button:hover{background:rgba(255,255,255,.28)}#ahsan .hero .stats{display:flex;gap:36px;justify-content:center;margin-top:34px;flex-wrap:wrap}#ahsan .hero .stats b{font-size:22px;display:block}#ahsan .hero .stats span{font-size:13px;opacity:.85}#ahsan section{padding:36px 0}#ahsan .sec-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px}#ahsan .sec-head h2{font-size:22px;font-weight:800}#ahsan .sec-head .more{color:var(--brand);font-weight:700;font-size:13px}#ahsan .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}#ahsan .pcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow);cursor:pointer;transition:transform .15s,box-shadow .15s;display:flex;flex-direction:column;gap:8px}#ahsan .pcard:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}#ahsan .pimg{height:120px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:52px;background:linear-gradient(135deg,#eef2f7,#e0e7ef)}#ahsan[data-theme="dark"] .pimg{background:linear-gradient(135deg,#1f2833,#242f3d)}#ahsan .pcard h3{font-size:14px;font-weight:700;line-height:1.5;min-height:42px}#ahsan .pmeta{display:flex;align-items:center;justify-content:space-between}#ahsan .price{font-size:18px;font-weight:900;color:var(--brand)}#ahsan .price small{font-size:12px;font-weight:700;color:var(--muted)}#ahsan .stores-n{font-size:12px;color:var(--muted)}#ahsan .drop{background:#fde8e2;color:#c63d1f;font-size:11px;font-weight:800;border-radius:6px;padding:2px 7px}#ahsan[data-theme="dark"] .drop{background:#4a211a;color:#ff9d86}#ahsan .trend{font-size:11px;color:var(--muted)}#ahsan .results-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}#ahsan .results-head h2{font-size:20px;font-weight:800}#ahsan .count-pill{background:var(--chip);border-radius:999px;font-size:12px;font-weight:700;padding:4px 12px;color:var(--muted)}#ahsan .sort{display:flex;gap:8px;margin-inline-start:auto}#ahsan .sort button{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:12px;font-weight:700;color:var(--muted);background:var(--card)}#ahsan .sort button.on{background:var(--brand);color:#fff;border-color:var(--brand)}#ahsan .rrow{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;gap:16px;align-items:center;margin-bottom:12px;cursor:pointer;box-shadow:var(--shadow);transition:transform .15s}#ahsan .rrow:hover{transform:translateY(-2px)}#ahsan .rrow .pimg{width:84px;height:84px;font-size:38px;flex-shrink:0}#ahsan .rrow .info{flex:1;min-width:0}#ahsan .rrow h3{font-size:15px;font-weight:800;margin-bottom:4px}#ahsan .rrow .sub{font-size:12px;color:var(--muted)}#ahsan .rrow .pbox{text-align:left;flex-shrink:0}#ahsan .rrow .pbox .price{font-size:20px}#ahsan .rrow .from{font-size:11px;color:var(--muted)}#ahsan .crumb{font-size:13px;color:var(--muted);margin:20px 0 14px}#ahsan .crumb a{color:var(--brand);font-weight:700}#ahsan .pd-top{display:grid;grid-template-columns:300px 1fr;gap:24px;margin-bottom:26px}@media(max-width:760px){#ahsan .pd-top{grid-template-columns:1fr}}#ahsan .pd-img{background:var(--card);border:1px solid var(--line);border-radius:16px;height:260px;display:flex;align-items:center;justify-content:center;font-size:110px;box-shadow:var(--shadow)}#ahsan .pd-info h1{font-size:22px;font-weight:900;margin-bottom:6px}#ahsan .pd-info .cat{font-size:13px;color:var(--muted);margin-bottom:14px}#ahsan .best-banner{background:var(--best-bg);border:1.5px solid var(--best-border);border-radius:14px;padding:16px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}#ahsan .best-banner .badge{background:var(--best-border);color:#fff;font-size:12px;font-weight:800;border-radius:8px;padding:4px 10px;white-space:nowrap}#ahsan .best-banner .bprice{font-size:28px;font-weight:900;color:var(--brand)}#ahsan .best-banner .bstore{font-weight:800;font-size:15px}#ahsan .best-banner .save{font-size:13px;color:var(--muted)}#ahsan .best-banner .go{margin-inline-start:auto;background:var(--brand);color:#fff;font-weight:800;border-radius:10px;padding:11px 22px;font-size:14px}#ahsan .alert-box{margin-top:14px;background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;font-weight:700}#ahsan .alert-box input{width:130px;border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-family:inherit;font-size:14px;background:var(--bg);color:var(--text)}#ahsan .alert-box button{background:var(--gold);color:#fff;font-weight:800;border-radius:8px;padding:9px 16px;font-size:13px}#ahsan .card-box{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:26px}#ahsan .card-box h2{font-size:17px;font-weight:800;padding:16px 18px 0}#ahsan table{width:100%;border-collapse:collapse;margin-top:10px}#ahsan th{font-size:12px;color:var(--muted);font-weight:700;text-align:right;padding:10px 18px;border-bottom:1px solid var(--line)}#ahsan td{padding:13px 18px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:middle}#ahsan tr:last-child td{border-bottom:none}#ahsan tr.best td{background:var(--best-bg)}#ahsan tr.best td:first-child{border-inline-start:4px solid var(--best-border)}#ahsan .store{display:flex;align-items:center;gap:10px;font-weight:800}#ahsan .slogo{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:15px;flex-shrink:0}#ahsan .tprice{font-weight:900;font-size:16px}#ahsan .told{font-size:12px;color:var(--muted);text-decoration:line-through;margin-inline-start:6px}#ahsan .best-tag{display:inline-block;background:var(--best-border);color:#fff;font-size:11px;font-weight:800;border-radius:6px;padding:2px 8px;margin-inline-start:8px}#ahsan .stock-in{color:var(--brand);font-weight:700;font-size:13px}#ahsan .stock-out{color:var(--accent);font-weight:700;font-size:13px}#ahsan .buy{background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:7px 16px;font-weight:800;font-size:13px}#ahsan tr.best .buy{background:var(--brand);color:#fff;border-color:var(--brand)}#ahsan .ship{font-size:12px;color:var(--muted)}#ahsan .chart-box{padding:16px 18px 10px}#ahsan .chart-legend{display:flex;gap:16px;font-size:12px;color:var(--muted);padding:0 18px 12px;flex-wrap:wrap}#ahsan .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:5px}#ahsan .how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:700px){#ahsan .how{grid-template-columns:1fr}}#ahsan .how .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;text-align:center;box-shadow:var(--shadow)}#ahsan .how .step .n{width:44px;height:44px;border-radius:50%;background:var(--brand-soft);color:var(--brand);font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}#ahsan .how h3{font-size:15px;font-weight:800;margin-bottom:6px}#ahsan .how p{font-size:13px;color:var(--muted);line-height:1.7}#ahsan footer{border-top:1px solid var(--line);background:var(--card);padding:26px 0;margin-top:30px}#ahsan footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}#ahsan .hidden{display:none!important}#ahsan .back{display:inline-flex;align-items:center;gap:6px;color:var(--brand);font-weight:800;font-size:13px;margin-top:18px}#ahsan .toast{position:fixed;bottom:22px;right:50%;transform:translateX(50%);background:var(--text);color:var(--bg);font-weight:700;font-size:14px;border-radius:12px;padding:12px 22px;box-shadow:var(--shadow-lg);opacity:0;transition:opacity .3s;pointer-events:none;z-index:99}#ahsan .toast.show{opacity:1}#ahsan .bars{padding:6px 18px 18px;display:flex;flex-direction:column;gap:12px}#ahsan .bar-row{display:grid;grid-template-columns:90px 1fr 120px;gap:10px;align-items:center;font-size:13px;font-weight:700}#ahsan .bar-track{background:var(--chip);border-radius:8px;height:22px;overflow:hidden}#ahsan .bar-fill{height:100%;border-radius:8px}#ahsan .note-box{padding:18px;font-size:14px;line-height:1.9;color:var(--muted)}#ahsan .note-box b{color:var(--text)}#ahsan .diff{font-size:12px;color:var(--accent);font-weight:800}#ahsan .diff.zero{color:var(--brand)}#ahsan .note{font-size:12px;color:var(--muted);line-height:1.6}#ahsan .asof{display:inline-block;background:var(--brand-soft);color:var(--brand);font-weight:800;font-size:12px;border-radius:8px;padding:3px 10px}#ahsan .spread{background:#fff3d6;color:#8a5a00;font-size:11px;font-weight:800;border-radius:6px;padding:2px 7px}#ahsan[data-theme="dark"] .spread{background:#4a3a12;color:#f2b23e} #ahsan a{text-decoration:none} #ahsan .hero{border-radius:14px} #ahsan .disc{font-size:12px;color:var(--muted);line-height:1.8;padding:14px 16px;border:1px dashed var(--line);border-radius:12px;margin:18px 0;background:var(--card)} #ahsan .wrap{width:auto;float:none} #ahsan h1,#ahsan h2,#ahsan h3{color:inherit;margin:0;text-transform:none;letter-spacing:0} #ahsan table{border:0;width:100%} #ahsan td,#ahsan th{background:transparent;border-left:0;border-right:0} #ahsan button{text-transform:none;box-shadow:none} #ahsan .hero h1{margin-bottom:10px} #ahsan .sec-head h2{margin:0} #ahsan .hero{display:block} #ahsan .sec-head{display:flex}</style><div id="ahsan" data-theme="light"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet"/><div class="wrap nav"><a class="logo" href="#/">🛒 omarzone</a><div class="cc" id="ah-cc"><button type="button" data-country="eg">مصر</button><button type="button" data-country="sa">السعودية</button><button type="button" data-country="ae">الإمارات</button></div><div class="spacer"></div><button class="theme-btn" id="ah-theme" type="button">🌙</button></div><div id="ah-view"></div><div class="wrap"><div class="disc" id="ah-disc"></div></div><div class="toast" id="ah-toast"></div></div>
-<style>#ahsan #ah-cc{display:flex;gap:6px;margin:0 4px}#ahsan #ah-cc button{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:800;font-family:inherit;cursor:pointer}#ahsan #ah-cc button.on{background:var(--brand);border-color:var(--brand);color:#fff}#ahsan .chip{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:800;color:var(--muted)}#ahsan .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}#ahsan .coupon{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px dashed var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;background:var(--card)}#ahsan .coupon .code{font-weight:900;letter-spacing:1px;background:var(--brand-soft);color:var(--brand);border-radius:8px;padding:6px 12px}#ahsan .coupon .cdesc{font-size:13px;color:var(--muted);flex:1;min-width:140px}#ahsan .coupon .ccountry{font-size:11px;font-weight:800;border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--muted)}#ahsan .coupon button{background:var(--brand);color:#fff;border-radius:8px;padding:7px 14px;font-weight:800;font-size:13px}#ahsan .cnote{font-size:12px;color:var(--muted);line-height:1.8;margin-top:6px}#ahsan .ordnote{font-size:12px;color:var(--muted);line-height:1.9;padding:0 18px 16px}#ahsan .pimg{background:#fff;border:1px solid var(--line);overflow:hidden}#ahsan .pimg img{max-width:100%;max-height:100%;object-fit:contain;display:block}#ahsan .pd-img img{max-width:100%;max-height:100%;object-fit:contain;display:block}@media(max-width:700px){#ahsan .best-banner{flex-wrap:wrap}#ahsan .card-box table{table-layout:fixed}#ahsan .card-box table th,#ahsan .card-box table td{font-size:12px;padding:8px 4px}#ahsan .card-box table th:nth-child(3),#ahsan .card-box table td:nth-child(3),#ahsan .card-box table th:nth-child(4),#ahsan .card-box table td:nth-child(4){display:none}#ahsan .card-box table th:nth-child(1),#ahsan .card-box table td:nth-child(1){width:38%}#ahsan .card-box table th:nth-child(2),#ahsan .card-box table td:nth-child(2){width:32%}#ahsan .card-box table th:nth-child(3),#ahsan .card-box table td:nth-child(3){width:19%}#ahsan .card-box table th:nth-child(5),#ahsan .card-box table td:nth-child(5){width:30%}#ahsan .buy{display:block;text-align:center;padding:6px 8px;font-size:11px;white-space:normal;line-height:1.3}#ahsan .card-box{overflow:hidden}#ahsan .store{font-size:12px;gap:4px}#ahsan .best-tag{font-size:9px;padding:1px 5px}#ahsan #ah-cc button{padding:5px 8px;font-size:11px}#ahsan .nav{gap:8px;flex-wrap:wrap}#ahsan .logo{font-size:16px}}</style>
-<script>(function(){
-var ASOF="٦ ديسمبر ٢٠٢٦";
-/* Amazon: prices and affiliate links are OFF on purpose (amazon.eg/sa/ae Associates policy:
-   prices only from Amazon-served links or the PA/Creators API, no price tracking). Flip show:true
-   only after Amazon clears it, and put the tracking id in tag. */
-var AMAZON={show:false, tag:"", label:"السعر على أمازون"};
-/* Coupon codes. Add rows like {store:"jumia", country:"مصر", code:"OMAR10", desc:"خصم 10%"} */
-var COUPONS=[];
-var CUR={eg:{s:"جنيه"},sa:{s:"ريال"},ae:{s:"درهم"}};
-var SEARCH={eg:"/egypt-en/search/?q=",sa:"/saudi-en/search/?q=",ae:"/uae-en/search/?q="};
-var CNAME={eg:"مصر",sa:"السعودية",ae:"الإمارات"};
-/*DATA_START*/ var RAW=[{"id":"iph17","name":"آيفون 17 - 256 جيجا","cat":"موبايلات","icon":"📱","offers":{"noon":[72628,"نسخة دولية (شريحة + eSIM)","2026-12-05","/egypt-en/iphone-17-256gb-black-5g-nano-sim-esim-with-facetime-middle-east-version/N70377904V/p/"],"jumia":[73100,"شريحة + eSIM","2026-12-02","https://jmia.io/5UdqoeM","https://www.jumia.com.eg/apple-iphone-17-256gb-5g-nano-sim-esim-with-facetime-sage-135209194.html"]},"q":"iPhone 17 256GB","c":"eg"},{"id":"iph16","name":"آيفون 16 - 128 جيجا","cat":"موبايلات","icon":"📱","offers":{"noon":[61549,"نسخة الشرق الأوسط","2026-12-05","/egypt-en/iphone-16-128gb-black-5g-middle-east-version/N70105548V/p/"],"amazon":[null,"السعر بيتغير على أمازون","2026-12-05","B0DGHW3KKX"],"jumia":[57499,"شريحة واحدة","2026-12-02","","https://www.jumia.com.eg/apple-iphone-16-single-sim-5g-128gb-ultramarine-135461661.html"]},"q":"iPhone 16 128GB","c":"eg"},{"id":"iph15","name":"آيفون 15 - 128 جيجا","cat":"موبايلات","icon":"📱","offers":{"noon":[51403,"نسخة الشرق الأوسط","2026-12-05","/egypt-en/iphone-15-128gb-black-5g-middle-east-version/N53432546A/p/"],"jumia":[54869,"ضريبة مدفوعة، ضمان سنتين","2026-12-02","https://jmia.io/PmP39Lu","https://www.jumia.com.eg/apple-iphone-15-128gb-black-tax-paid-warranty-2-years-abm-134343369.html"]},"q":"iPhone 15 128GB","c":"eg"},{"id":"a56","name":"سامسونج جالاكسي A56 5G - 256 جيجا / 8 رام","cat":"موبايلات","icon":"📱","offers":{"noon":[24777,"نسخة الشرق الأوسط","2026-12-05","/egypt-en/galaxy-a56-5g-dual-sim-awesome-graphite-8gb-ram-256gb-middle-east-version/N70158930V/p/"],"amazon":[null,"السعر بيتغير على أمازون","2026-12-05","B0DZHLSJ3T"],"jumia":[25999,"","2026-12-02","https://jmia.io/t3KHaVe","https://www.jumia.com.eg/samsung-galaxy-a56-5g-android-smartphone-256gb-storage-8gb-ram-awesome-graphite-6x-os-upgrades-large-display-long-battery-life-1-year-warrantylocal-version-134770497.html"]},"q":"Samsung Galaxy A56 5G 256GB","c":"eg"},{"id":"a16","name":"سامسونج جالاكسي A16 4G - 128 جيجا","cat":"موبايلات","icon":"📱","offers":{"noon":[10899,"نسخة الشرق الأوسط + هدية","2026-12-05","/egypt-en/galaxy-a16-dual-sim-4g-black-4gb-ram-128gb-middle-east-version/N70126887V/p/"],"amazon":[null,"السعر بيتغير على أمازون","2026-12-02","B0DM1RCBHR"],"jumia":[9499,"","2026-12-02","","https://www.jumia.com.eg/samsung-galaxy-a16-dual-sim-128gb-4gb-ram-4g-lte-grey-135025569.html"]},"q":"Samsung Galaxy A16 128GB","c":"eg"},{"id":"note17","name":"شاومي ريدمي نوت 17 4G - 256 جيجا / 8 رام","cat":"موبايلات","icon":"📱","offers":{"noon":[15150,"نسخة الشرق الأوسط","2026-12-05","/egypt-en/redmi-17-note-dual-sim-black-6gb-ram-256gb-4g-middle-east-version/N72642771V/p/"],"amazon":[null,"السعر بيتغير على أمازون",""],"jumia":[15905,"مع سماعة Buds 8 Active هدية","2026-12-02","","https://www.jumia.com.eg/xiaomi-redmi-note-17-dual-sim-4g-256gb-storage-6gb-ram-black-135299481.html"]},"q":"Redmi Note 17 256GB","c":"eg"},{"id":"tv50","name":"سامسونج 50 بوصة Crystal UHD 4K - 50U8000H","cat":"شاشات","icon":"📺","offers":{"noon":[19300,"نسخة دولية","2026-12-05","/egypt-en/samsung-50-inch-crystal-uhd-u8000h-4k-smart-tv-2026-international-version-with-samsung-vision-ai-companion-crystal-processor-4k-hdr10-motion-xcelerator-tizen-os-50u8000h-black/N70431022V/p/"],"amazon":[null,"السعر بيتغير على أمازون","2026-12-04","B0GRBJTM54"],"jumia":[18199,"","2026-12-02","","https://www.jumia.com.eg/samsung-50-inch-crystal-uhd-smart-tv-50u8000h-with-4k-resolution-and-samsung-vision-ai-2026-134445490.html"]},"q":"Samsung 50U8000H","c":"eg"},{"id":"tv55","name":"سامسونج 55 بوصة Crystal UHD 4K - 55U8000H","cat":"شاشات","icon":"📺","offers":{"amazon":[null,"السعر بيتغير على أمازون",""],"jumia":[20499,"","2026-12-02","https://jmia.io/S2TgG1j","https://www.jumia.com.eg/55-inch-crystal-uhd-smart-tv-u8000h-with-4k-resolution-and-samsung-vision-ai-2026-samsung-mpg3930613.html"]},"q":"Samsung 55U8000H","c":"eg"},{"id":"tosh55","name":"توشيبا 55 بوصة 4K - 55C350RP","cat":"شاشات","icon":"📺","offers":{"noon":[19499,"","2026-12-04","/egypt-en/55-inch-c350rp-4k-uhd-smart-led-tv-with-vidaa-u9-os-dolby-vision-dolby-atmos-regza-engine-55c350rp-black/N70267274V/p/"],"jumia":[19499,"","2026-12-02","","https://www.jumia.com.eg/toshiba-55-inch-smart-tv-4k-uhd-led-built-in-receiver-55c350rp-134929125.html"]},"q":"Toshiba 55C350RP","c":"eg"},{"id":"tosh50","name":"توشيبا 50 بوصة 4K - 50C350RP","cat":"شاشات","icon":"📺","offers":{"noon":[17499,"","2026-12-04","/egypt-en/50-inch-c350rp-4k-uhd-smart-led-tv-with-vidaa-u9-os-dolby-vision-dolby-atmos-regza-engine-50c350rp-black/N70267280V/p/"],"amazon":[null,"السعر بيتغير على أمازون",""],"jumia":[16499,"","2026-12-02","https://jmia.io/4aXeKlW","https://www.jumia.com.eg/toshiba-50-inch-smart-tv-4k-uhd-led-built-in-receiver-50c350rp-134973942.html"]},"q":"Toshiba 50C350RP","c":"eg"},{"id":"lgw8","name":"غسالة LG فرونت لود 8 كيلو - F4Y2TYG6X","cat":"أجهزة منزلية","icon":"🧺","offers":{"noon":[21888,"","2026-12-04","/egypt-en/lg-front-loading-wifi-inverter-washing-machine-8kg-onyx-black-f4y2tyg6x-8-kg-f4y2tyg6x-black/N70251510V/p/"],"amazon":[null,"السعر بيتغير على أمازون","2026-12-04","B0FTMJJQB8"],"jumia":[20499,"","2026-12-02","","https://www.jumia.com.eg/lg-8-kg-front-load-washing-machinethinq-wi-fi-inverter-direct-drive-motor-turbowash-onyx-black-f4y2tyg6x-133882447.html"]},"q":"LG F4Y2TYG6X","c":"eg"},{"id":"toshw","name":"غسالة توشيبا فرونت لود 8 كيلو - TW-BK90GF4EG","cat":"أجهزة منزلية","icon":"🧺","offers":{"noon":[19819,"","2026-12-04","/egypt-en/front-load-automatic-washing-machine-inverter-motor-morandi-8-kg-tw-bk90gf4eg-mk-morandy-grey/N70024375V/p/"],"amazon":[null,"السعر بيتغير على أمازون",""],"jumia":[19087,"","2026-12-02","","https://www.jumia.com.eg/toshiba-tw-bk90gf4egmk-washing-machine-fl8-kg-morandi-grey-1400-rpm-ufb-great-waves-wi-fi-steam-inverter-motor-131336732.html"]},"q":"Toshiba TW-BK90GF4EG","c":"eg"},{"id":"mideaac","name":"تكييف ميديا Xtreme Pro 1.5 حصان بارد - MSEFT-12CRN8F","cat":"أجهزة منزلية","icon":"❄️","offers":{"noon":[21649,""],"jumia":[19999,"","2026-12-02","","https://www.jumia.com.eg/xtreme-pro-air-conditioner-1.5-hp-cooling-only-12000-btu-fast-cooling-self-cleaning-white-mseft-12crn8f-midea-mpg3972460.html"]},"q":"Midea MSEFT-12CRN8F","c":"eg"},{"id":"fry92","name":"قلاية فيليبس Airfryer XL 6.2 لتر - HD9270","cat":"أجهزة مطبخ","icon":"🍟","offers":{"noon":[7125,"","2026-12-04","/egypt-en/essential-xl-electric-fryer-hd927090-6-2-l-2000-w-hd927090-hd9270-91-black/N52490753A/p/"],"amazon":[null,"السعر بيتغير على أمازون","2026-12-04","B08WJBVM5G"],"jumia":[6999,"","2026-12-02","","https://www.jumia.com.eg/philips-hd9270-essential-airfryer-xl-2000-watts-22496387.html"]},"q":"Philips HD9270","c":"eg"},{"id":"fry120","name":"قلاية فيليبس 4.2 لتر - NA120","cat":"أجهزة مطبخ","icon":"🍟","offers":{"amazon":[null,"السعر بيتغير على أمازون","2026-12-04","B0D14BB5XY"],"jumia":[5499,""]},"q":"Philips NA120","c":"eg"},{"id":"bd8","name":"قلاية بلاك آند ديكر 8 لتر - SAF80","cat":"أجهزة مطبخ","icon":"🍟","offers":{"noon":[5449,"","2026-12-04","/egypt-en/black-decker-1700w-air-fryer-8l-capacity-digital-touch-control-7-preset-functions-adjustable-temp-timer-rapid-air-convection-shake-alert-removable-crisper-plate-saf80-b5-8-l-1700-w-saf80-b5-black/N70131919V/p/"],"amazon":[null,"السعر بيتغير على أمازون","2026-12-02","B0DC68KYSS"],"jumia":[4899,"","2026-12-02","","https://www.jumia.com.eg/blackdecker-air-fryer-1700-watts-8l-saf80-b5-130091618.html"]},"q":"Black+Decker SAF80","c":"eg"},{"id":"lenovo","name":"لينوفو IdeaPad Slim 3 15IRH10 - i5 / 16 رام / 512","cat":"لابتوب","icon":"💻","offers":{"noon":[41999,"","2026-12-04","/egypt-en/upgraded-version-lenovo-ideapad-slim-3-15irh10-intel-core-i5-13420h-16gb-ddr5-512gb-ssd-15-3-wuxga-model-83k100fled-bag-mouse-luna-grey/N70267566V/p/"],"amazon":[null,"السعر بيتغير على أمازون","2026-12-04","B0HFS19B1Q"],"jumia":[47690,"","2026-12-02","https://jmia.io/ptxdrqH","https://www.jumia.com.eg/lenovo-ideapad-slim-3-15irh10-core-i5-13420h-16g-ram-ddr5-5600-512g-nvme-15.3-wuxga-mouse-bag-2year-warranty-83k101esed-135126857.html"]},"q":"Lenovo IdeaPad Slim 3 15IRH10 i5 16GB 512GB","c":"eg"},{"id":"victus","name":"HP Victus 15-fa2392TX - i7 / RTX 4050 / 16 رام","cat":"لابتوب","icon":"💻","offers":{"noon":[73640,"","2026-12-04","/egypt-en/hp-victus-15-fa2392tx-gaming-laptop-intel-core-i7-13620h-rtx-4050-6gb-16gb-ram-512gb-ssd-15-6-fhd-144hz-windows-11-powerful-gaming-creator-laptop-fast-smooth-mica-silver-hot-deal-online-sale-mica-silver/N70410543V/p/"],"jumia":[72999,"","2026-12-02","https://jmia.io/LdIEidG","https://www.jumia.com.eg/hp-victus-15-fa2392tx-laptop-intel-coretm-i7-13620h-16gb-512gb-ssd-nvidia-geforce-rtxtm-4050-6gb-15.6-fhd-144hz-mica-silver-134451089.html"]},"q":"HP Victus 15-fa2392TX","c":"eg"},{"id":"jbl520","name":"سماعة JBL Tune 520BT لاسلكية","cat":"صوتيات","icon":"🎧","offers":{"noon":[2200,"","2026-12-04","/egypt-en/tune-520bt-wireless-on-ear-headphones-pure-bass-sound-57h-battery-hands-free-call-plus-voice-aware-multi-point-connection-lightweight-and-foldable-white/N53401779A/p/"],"amazon":[null,"السعر بيتغير على أمازون","2026-12-04","B0BZ8HHTFV"],"jumia":[2050,"","2026-12-02","","https://www.jumia.com.eg/jbl-jbl-wireless-headphones-tune-520bt-white-130186279.html"]},"q":"JBL Tune 520BT","c":"eg"},{"id":"sa-iph17","name":"آيفون 17 - 256 جيجا","cat":"موبايلات","icon":"📱","c":"sa","offers":{"noon":[3599.0,"نسخة دولية","2026-12-06",""]},"q":"iphone 17 256GB"},{"id":"sa-iph16","name":"آيفون 16 - 128 جيجا","cat":"موبايلات","icon":"📱","c":"sa","offers":{"noon":[2919.0,"نسخة دولية","2026-12-06",""]},"q":"iphone 16 128GB"},{"id":"sa-a56","name":"سامسونج جالاكسي A56 5G - 256 جيجا","cat":"موبايلات","icon":"📱","c":"sa","offers":{"noon":[1759.0,"12 رام / 256 جيجا","2026-12-06",""]},"q":"Samsung Galaxy A56 256GB"},{"id":"sa-jbl520","name":"سماعة JBL Tune 520BT لاسلكية","cat":"صوتيات","icon":"🎧","c":"sa","offers":{"noon":[179.0,"","2026-12-06",""]},"q":"JBL Tune 520BT"},{"id":"sa-note17","name":"شاومي ريدمي نوت 17 5G - 256 جيجا","cat":"موبايلات","icon":"📱","c":"sa","offers":{"noon":[1100.0,"نسخة عالمية","2026-12-06",""]},"q":"Redmi Note 17 256GB"},{"id":"ae-iph17","name":"آيفون 17 - 256 جيجا","cat":"موبايلات","icon":"📱","c":"ae","offers":{"noon":[3299.0,"نسخة دولية","2026-12-06",""]},"q":"iphone 17 256GB"},{"id":"ae-a56","name":"سامسونج جالاكسي A56 5G - 256 جيجا","cat":"موبايلات","icon":"📱","c":"ae","offers":{"noon":[1199.0,"8 رام / 256 جيجا","2026-12-06",""]},"q":"Samsung Galaxy A56 256GB"},{"id":"ae-tv50","name":"سامسونج 50 بوصة Crystal UHD 4K - 50U8000H","cat":"شاشات","icon":"📺","c":"ae","offers":{"noon":[1310.0,"","2026-12-06",""]},"q":"Samsung 50 inch U8000H"},{"id":"ae-lgw8","name":"غسالة LG فرونت لود 8 كيلو - F4Y2TYG6X","cat":"أجهزة منزلية","icon":"🧺","c":"ae","offers":{"noon":[1749.0,"","2026-12-06",""]},"q":"LG washing machine 8kg F4Y2TYG6X"},{"id":"ae-jbl520","name":"سماعة JBL Tune 520BT لاسلكية","cat":"صوتيات","icon":"🎧","c":"ae","offers":{"noon":[121.0,"","2026-12-06",""]},"q":"JBL Tune 520BT"}]; var REFRESHED="2026-12-06T22:47:19+02:00"; /*DATA_END*/
-var ORDER=["jumia","amazon","noon"];
-var STORES={jumia:{n:"جوميا",c:"#f68b1e",t:"#fff"},amazon:{n:"أمازون",c:"#232f3e",t:"#fff"},noon:{n:"نون",c:"#f4c430",t:"#141a24"}};
-var IMGS={"iph17":"https://f.nooncdn.com/p/pzsku/Z9842B5D085DE6536065DZ/45/_/1781503036/d0f4f7f8-14c2-4778-bed9-1155f2569267.jpg?width=800","iph16":"https://f.nooncdn.com/p/pzsku/Z42D1FD9CD4DCB95D188DZ/45/_/1779094932/c0f21dbc-1307-40fe-87e3-5ac5964d80a0.jpg?width=800","iph15":"https://f.nooncdn.com/p/pzsku/Z53E81F264126B7FC4844Z/45/_/1779095089/716d97c6-600a-4793-ba11-56a05205879b.jpg?width=800","a56":"https://f.nooncdn.com/p/pzsku/ZCF3C79F1A725B8790F53Z/45/_/1772091250/a96530d6-a004-411b-a566-f1715ddd57b8.jpg?width=800","a16":"https://f.nooncdn.com/p/pzsku/Z3423916CAF5B372ED84CZ/45/_/1772091258/892fc0fe-44b5-4d18-ae7f-7698bea9dad8.jpg?width=800","note17":"https://f.nooncdn.com/p/pzsku/Z6EE49880E431655A97D9Z/45/_/1792584480/8ca9b24e-4f61-4dee-ae95-f41232a0521a.jpg?width=800","tv50":"https://f.nooncdn.com/p/pzsku/Z1DDE62A82E4B12F9F4CDZ/45/_/1788152622/34fafbea-f499-4ca4-bb06-c4bdb14e2f23.jpg?width=800","tosh55":"https://f.nooncdn.com/p/pzsku/Z30287332EA712131F722Z/45/_/1783519858/3056dc8f-9690-4659-b0ca-7645dfd5f6f9.jpg?width=800","tosh50":"https://f.nooncdn.com/p/pzsku/Z8F11A2F251ACAC4F2B7BZ/45/_/1783519858/345c42df-2966-4de2-92bc-c679bee0cb49.jpg?width=800","lgw8":"https://f.nooncdn.com/p/pzsku/Z9976C9329852147A6DA2Z/45/_/1780306570/7713a534-e659-4872-9f2c-6d1790f3ccf8.jpg?width=800","bd8":"https://f.nooncdn.com/p/pzsku/Z822D769087615A70F207Z/45/_/1779704988/115969d3-54b3-474b-a8e2-8ca1d2146786.jpg?width=800","lenovo":"https://f.nooncdn.com/p/pzsku/Z9B408E9E5DE9AA87E26DZ/45/_/1780913600/a55dd8fc-4d7f-4c72-bcb0-ec869410c127.jpg?width=800","victus":"https://f.nooncdn.com/p/pzsku/ZE045DD84D3CD71431B7AZ/45/_/1787659418/d8ae6a64-0de5-49df-a086-4dcc6378c0c7.jpg?width=800","jbl520":"https://f.nooncdn.com/p/pzsku/Z68F6EE12DB5C01644870Z/45/_/1779705821/4ad7d9b8-83d2-469c-8a33-ff0d64f54360.jpg?width=800","tv55":"https://f.nooncdn.com/p/pzsku/Z7D004585381733EC9233Z/45/_/1778671249/3d909750-edf6-423b-9a3e-fc956e9d8ca2.jpg?width=800","mideaac":"https://f.nooncdn.com/p/pzsku/Z10F253D3031A5F333B94Z/45/_/1794828913/9d542227-2f37-4857-ab31-6f8a4df8bf0e.jpg?width=800","fry120":"https://f.nooncdn.com/p/pzsku/ZEB27A29A510A0CA1CEFFZ/45/_/1780912523/8eba4a35-7295-4757-9db4-c658e091c1b9.jpg?width=800","fry92":"https://f.nooncdn.com/p/pzsku/Z233BB248A79913284AEBZ/45/_/1780913072/c972ffe5-ed8d-40cc-bb50-b1ec47c6edd9.jpg?width=800","toshw":"https://f.nooncdn.com/p/pzsku/ZF0ED1AF8E21D9E733564Z/45/_/1779704391/e6cfff6d-695c-4ece-b2d0-9925ad8da12d.jpg?width=800","sa-iph17":"https://f.nooncdn.com/p/pzsku/Z83FF2D6F9F3D5BED88F5Z/45/_/1779094525/b43ec6b0-711c-4fb9-9dd4-abd58b2c0cf5.jpg?width=800","sa-iph16":"https://f.nooncdn.com/p/pzsku/Z42D1FD9CD4DCB95D188DZ/45/_/1779094932/c0f21dbc-1307-40fe-87e3-5ac5964d80a0.jpg?width=800","sa-a56":"https://f.nooncdn.com/p/pzsku/ZCF3C79F1A725B8790F53Z/45/_/1772091250/a96530d6-a004-411b-a566-f1715ddd57b8.jpg?width=800","sa-jbl520":"https://f.nooncdn.com/p/pzsku/Z42F73A00888E893CFFD3Z/45/_/1779720520/e5239d62-80f7-4b68-8cc1-5c87c9268758.jpg?width=800","sa-note17":"https://f.nooncdn.com/p/pzsku/ZEE4BA8ED4EAED602832FZ/45/_/1790581878/ff9dfb03-3be6-4726-b0fb-0f48c159b8d2.jpg?width=800","ae-iph17":"https://f.nooncdn.com/p/pzsku/Z83FF2D6F9F3D5BED88F5Z/45/_/1779094525/b43ec6b0-711c-4fb9-9dd4-abd58b2c0cf5.jpg?width=800","ae-a56":"https://f.nooncdn.com/p/pzsku/ZBE8F2B6971563D8FF0E2Z/45/_/1795158120/e87414bf-2fa0-455c-99de-526892305a0d.jpg?width=800","ae-tv50":"https://f.nooncdn.com/p/pzsku/ZE352330E4BAD99EAB8C1Z/45/_/1778068703/f8f8bfe8-42fe-44f3-b154-b1cc3328315b.jpg?width=800","ae-lgw8":"https://f.nooncdn.com/p/pzsku/Z9976C9329852147A6DA2Z/45/_/1780306570/7713a534-e659-4872-9f2c-6d1790f3ccf8.jpg?width=800","ae-jbl520":"https://f.nooncdn.com/p/pzsku/ZE2905D2D42C2DB594137Z/45/_/1777056725/4f702b8d-2e28-40cd-ae88-3141f6fd3c85.jpg?width=800"};
-var root=document.getElementById("ahsan"),view=document.getElementById("ah-view");
-var COUNTRY=(function(){try{var c=localStorage.getItem("oz_country");return CUR[c]?c:"eg";}catch(e){return "eg";}})();
+#!/usr/bin/env python3
+"""Update omarzone prices (Noon + Jumia) and refresh index.html.
 
-function picUrl(u,w){return u?u.replace(/width=\d+/,"width="+w):"";}
-function pic(p,cls){
- var u=IMGS[p.id];
- if(!u)return '<div class="'+cls+'">'+p.icon+'</div>';
- return '<div class="'+cls+'"><img src="'+picUrl(u,cls==="pd-img"?800:400)+'" alt="'+p.name+'" loading="lazy" onerror="this.parentNode.textContent=\''+p.icon+'\'"></div>';}
-function fmt(n,c){return n.toLocaleString("ar-EG")+" "+(CUR[c||COUNTRY]||CUR.eg).s;}
-function ctry(p){return p.c||"eg";}
-function items(){return RAW.filter(function(p){return ctry(p)===COUNTRY;});}
-function priceOf(k,p){var o=p.offers[k];return (o&&typeof o[0]==="number")?o[0]:null;}
-function storesOf(p){return ORDER.filter(function(k){return !!p.offers[k];});}
-function pricedOf(p){return storesOf(p).filter(function(k){return priceOf(k,p)!==null;});}
-function lowOf(p){var a=pricedOf(p).map(function(k){return priceOf(k,p);});return a.length?Math.min.apply(null,a):null;}
-function highOf(p){var a=pricedOf(p).map(function(k){return priceOf(k,p);});return a.length?Math.max.apply(null,a):null;}
-/* Our pick: Jumia first, then Amazon. It is a recommendation, not a price ranking, and the page
-   says so. A single-store country (Gulf, noon only) gets no badge at all. */
-function pick(p){var s=storesOf(p);
- if(p.offers.jumia)return "jumia";
- if(p.offers.amazon)return "amazon";
- var pr=pricedOf(p);return pr.length?pr[0]:s[0];}
-function isPick(k,p){return k===pick(p)&&(k==="jumia"||k==="amazon");}
-function link(k,p){var q=encodeURIComponent(p.q),o=p.offers[k]||[];
- if(k==="amazon"){var u=o[3]?("https://www.amazon.eg/dp/"+o[3]):("https://www.amazon.eg/s?k="+q);return AMAZON.tag?(u+"?tag="+AMAZON.tag):u;}
- if(k==="noon"){var p3=o[3]||"";if(/^https?:/.test(p3))return p3;return p3?("https://www.noon.com"+p3):("https://www.noon.com"+(SEARCH[ctry(p)]||SEARCH.eg)+q);}
- return o[3]||o[4]||("https://www.jumia.com.eg/catalog/?q="+q);}
-function rel(k){return k==="amazon"?"noopener nofollow":"sponsored noopener nofollow";}
-function refreshText(){
- if(!REFRESHED)return "آخر تحديث: "+ASOF;
- try{var d=new Date(REFRESHED);
-  return "آخر تحديث: "+d.toLocaleString("ar-EG",{timeZone:"Africa/Cairo",day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"});}
- catch(e){return "آخر تحديث: "+ASOF;}}
+Run by .github/workflows/refresh.yml (twice daily, 05:17 and 17:17 UTC) or
+by hand:
+    SCRAPERAPI_KEY=... FETCH_MODE=scraperapi,playwright python3 scripts/update_prices.py
 
-function card(p){
- var low=lowOf(p),multi=pricedOf(p).length>1;
- return '<div class="pcard" onclick="location.hash=\'#/p/'+p.id+'\'">'+pic(p,"pimg")+'<h3>'+p.name+'</h3>'+
-  '<div class="pmeta"><div class="price">'+(low!==null?((multi?"من ":"")+fmt(low)):"شوف السعر")+'</div>'+(p.offers.jumia?'<span class="spread">اختيارنا: جوميا</span>':'')+'</div>'+
-  '<div class="stores-n">'+(multi?storesOf(p).length+' متاجر':STORES[pick(p)].n)+'</div></div>';}
-function cards(l){return l.map(card).join("");}
+Contract (kept from the previous script):
+- Reads product data (RAW) from index.html between /*DATA_START*/ and
+  /*DATA_END*/, and Jumia data from jumia.json.
+- Fetches current Noon prices (ScraperAPI first, Playwright/Chromium
+  fallback) and current Jumia prices. Amazon offers are never fetched:
+  Amazon prices stay hidden on the site (Associates policy).
+- Noon is Egypt-off: noon offers for country "eg" are skipped entirely.
+- Writes updated prices/dates back into index.html (RAW + REFRESHED +
+  ASOF/ASOF_EN) and jumia.json, and writes last-run.txt in the established
+  format (JUMIA lines, CHANGE/SKIP lines for Noon).
+- One bad product never fails the whole run: failures are logged as SKIP
+  lines and old prices are kept.
+"""
+import json
+import os
+import re
+import sys
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
-var CURTAB="مصر";
-function couponsBlock(){
- if(!COUPONS.length)return "";
- var countries=[];COUPONS.forEach(function(c){if(countries.indexOf(c.country)<0)countries.push(c.country);});
- if(countries.indexOf(CURTAB)<0)CURTAB=countries[0];
- var tabs=countries.map(function(c){return '<button type="button" class="chip'+(c===CURTAB?' on':'')+'" data-cc="'+c+'">'+c+'</button>';}).join("");
- var rows=COUPONS.filter(function(c){return c.country===CURTAB;}).map(function(c){
-  return '<div class="coupon"><span class="code">'+c.code+'</span><span class="cdesc">'+(c.desc||"")+'</span><span class="ccountry">'+c.country+'</span><button type="button" data-code="'+c.code+'">نسخ الكود</button></div>';}).join("");
- return '<section class="wrap"><div class="sec-head"><h2>🎟️ أكواد خصم</h2></div><div class="cats">'+tabs+'</div>'+rows+
-  '<div class="cnote">الكود بيتلزق في صفحة الدفع على المتجر. لو الكود مش شغال يبقى خلص أو اتغير، والأسعار اللي على الموقع مش بعد الخصم.</div></section>';}
+try:
+    from zoneinfo import ZoneInfo
+    CAIRO = ZoneInfo("Africa/Cairo")
+except Exception:  # pragma: no cover - very old Python
+    CAIRO = timezone(timedelta(hours=2))
 
-function heroSub(){
- if(COUNTRY==="sa")return "أسعار نون السعودية، مسجلة من نون نفسها.";
- if(COUNTRY==="ae")return "أسعار نون الإمارات، مسجلة من نون نفسها.";
- return "أسعار نون وجوميا وأمازون مصر جنب بعض، بأسعار حقيقية مسجلة يوميًا.";}
+ROOT = Path(__file__).resolve().parent.parent
+INDEX = ROOT / "index.html"
+JUMIA_JSON = ROOT / "jumia.json"
+LAST_RUN = ROOT / "last-run.txt"
 
-function home(){
- var list=items();
- var priced=list.filter(function(p){return lowOf(p)!==null;});
- var deals=priced.filter(function(p){return highOf(p)>lowOf(p);}).sort(function(a,b){return (highOf(b)-lowOf(b))-(highOf(a)-lowOf(a));}).slice(0,4);
- var nStores={};list.forEach(function(p){storesOf(p).forEach(function(k){nStores[k]=1;});});
- var seen={};list.forEach(function(p){seen[p.cat]=1;});
- var cats=["موبايلات","شاشات","أجهزة منزلية","أجهزة مطبخ","لابتوب","صوتيات"].filter(function(c){return seen[c];}).map(function(c){return '<button type="button" data-c="'+c+'">'+c+'</button>';}).join("");
- return '<div class="hero"><div class="wrap"><h1>قارن السعر قبل ما تشتري</h1><p>'+heroSub()+'</p>'+
-  '<div class="searchbar"><input id="ah-q" type="text" placeholder="دور على منتج…"/><button id="ah-go" type="button">🔍 بحث</button></div>'+
-  '<div class="cats">'+cats+'</div><div class="stats"><div><b>'+list.length.toLocaleString("ar-EG")+'</b><span>'+(list.length===1?"منتج متابَع":(list.length<=10?"منتجات متابَعة":"منتج متابَع"))+'</span></div><div><b>'+Object.keys(nStores).length.toLocaleString("ar-EG")+'</b><span>'+(Object.keys(nStores).length===1?"متجر":"متاجر")+'</span></div><div><b>'+refreshText().replace("آخر تحديث: ","")+'</b><span>آخر تحديث (توقيت القاهرة)</span></div></div></div></div>'+
-  (deals.length?'<section class="wrap"><div class="sec-head"><h2>🔎 أكبر فرق في السعر</h2></div><div class="grid">'+cards(deals)+'</div></section>':'')+
-  '<section class="wrap"><div class="sec-head"><h2>كل المنتجات</h2></div><div class="grid">'+cards(list)+'</div></section>'+
-  couponsBlock()+
-  '<section class="wrap"><div class="note-box">الترتيب في الموقع حسب اختيارنا لكل منتج، مش بالضرورة حسب السعر. كل الأسعار المعروضة حقيقية ومسجلة من المتجر.'+(COUNTRY==="eg"?" سعر أمازون مش معروض هنا، بتشوفه على أمازون نفسه.":"")+'</div></section>';}
+AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
+             "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+AR_DIGITS = "٠١٢٣٤٥٦٧٨٩"
+EN_MONTHS = ["January", "February", "March", "April", "May", "June",
+             "July", "August", "September", "October", "November", "December"]
+SEARCH = {"eg": "/egypt-en/search/?q=",
+          "sa": "/saudi-en/search/?q=",
+          "ae": "/uae-en/search/?q="}
 
-function results(q){
- var s=q.replace(/\s/g,"");
- var l=items().filter(function(p){return p.name.replace(/\s/g,"").indexOf(s)>-1||p.cat.indexOf(q)>-1;});
- var rows=l.length?l.map(function(p){var low=lowOf(p);return '<div class="rrow" onclick="location.hash=\'#/p/'+p.id+'\'">'+pic(p,"pimg")+'<div class="info"><h3>'+p.name+'</h3><div class="sub">'+p.cat+' • '+(pricedOf(p).length>1?storesOf(p).length+' متاجر':STORES[pick(p)].n)+'</div></div><div class="pbox"><div class="from">'+(low!==null?"من":"")+'</div><div class="price">'+(low!==null?fmt(low):"شوف السعر")+'</div></div></div>';}).join(""):'<div class="note-box">مفيش منتج بالاسم ده دلوقتي.</div>';
- return '<div class="wrap"><a class="back" href="#/">→ رجوع</a><section><div class="results-head"><h2>نتايج البحث</h2><span class="count-pill">'+l.length+' منتج</span></div>'+rows+'</section></div>';}
+USER_AGENT = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+              "(KHTML, like Gecko) Chrome/120.0 Safari/537.36")
 
-function product(id){
- var p=RAW.filter(function(x){return x.id===id;})[0];
- if(!p){return home();}
- var low=lowOf(p),high=highOf(p),rec=pick(p),ks=storesOf(p),c=ctry(p),multi=pricedOf(p).length>1;
- var rows=ks.map(function(k){
-  var pr=priceOf(k,p),d=(pr!==null&&low!==null)?pr-low:null;
-  var priceCell=pr!==null?('<span class="tprice">'+fmt(pr,c)+'</span>'):'<span class="note">—</span>';
-  var diffCell=pr===null?'<span class="note">—</span>':(d===0?'<span class="diff zero">أقل سعر</span>':'<span class="diff">+'+fmt(d,c)+'</span>');
-  var note=(p.offers[k][1]||"-")+(p.offers[k][2]?' <span style="opacity:.7">· '+new Date(p.offers[k][2]).toLocaleDateString('ar-EG',{day:'numeric',month:'long'})+'</span>':'');
-  var btn=(k==="amazon"&&!AMAZON.show)?AMAZON.label:"اشتري ←";
-  return '<tr class="'+(isPick(k,p)?'best':'')+'"><td><div class="store"><span class="slogo" style="background:'+STORES[k].c+';color:'+STORES[k].t+'">'+STORES[k].n.charAt(0)+'</span>'+STORES[k].n+(isPick(k,p)?'<span class="best-tag">اختيارنا</span>':'')+'</div></td><td>'+priceCell+'</td><td>'+(multi?diffCell:'<span class="note">—</span>')+'</td><td class="note">'+note+'</td><td><a class="buy" href="'+link(k,p)+'" target="_blank" rel="'+rel(k)+'">'+btn+'</a></td></tr>';}).join("");
- var bars=multi?pricedOf(p).map(function(k){var pr=priceOf(k,p),w=Math.max(30,Math.round(pr/high*100));
-  return '<div class="bar-row"><span>'+STORES[k].n+'</span><div class="bar-track"><div class="bar-fill" style="width:'+w+'%;background:'+STORES[k].c+';opacity:.85"></div></div><span>'+fmt(pr,c)+'</span></div>';}).join(""):"";
- var recPrice=priceOf(rec,p);
- var badge=isPick(rec,p)?"🏷 اختيارنا":"🏷";
- var banner='<div class="best-banner"><span class="badge">'+badge+'</span>'+
-  '<span class="bprice">'+(recPrice!==null?fmt(recPrice,c):(rec==="amazon"?"السعر على أمازون":fmt(low,c)))+'</span><div>'+
-  '<div class="bstore">'+(rec==="amazon"&&!AMAZON.show?"دوس تشوف السعر على أمازون":("عند "+STORES[rec].n))+'</div>'+
-  '<div class="save">'+(recPrice===null?"بيتغير على أمازون":(multi?(recPrice===low?"أقل سعر بين المتاجر المعروضة":("في متجر أرخص بـ "+fmt(recPrice-low,c))):"سعر نون المسجل"))+'</div></div>'+
-  '<a class="go" href="'+link(rec,p)+'" target="_blank" rel="'+rel(rec)+'">'+(rec==="amazon"&&!AMAZON.show?AMAZON.label:"اتجه للمتجر ←")+'</a></div>';
- var others=RAW.filter(function(x){return ctry(x)===c&&x.id!==p.id;});
- var sim=others.filter(function(x){return x.cat===p.cat;}).concat(others.filter(function(x){return x.cat!==p.cat;})).slice(0,4);
- return '<div class="wrap"><div class="crumb"><a href="#/">الرئيسية</a> ← '+p.cat+'</div>'+
-  '<div class="pd-top">'+pic(p,"pd-img")+'<div class="pd-info"><h1>'+p.name+'</h1><div class="cat"><span class="asof">'+refreshText()+'</span></div>'+banner+'</div></div>'+
-  '<div class="card-box"><h2>السعر في المتاجر</h2><table><thead><tr><th>المتجر</th><th>السعر</th><th>الفرق عن أقل سعر</th><th>ملاحظات</th><th></th></tr></thead><tbody>'+rows+'</tbody></table>'+
-  '<div class="ordnote">'+refreshText()+' بتوقيت القاهرة. الأسعار حقيقية ومسجلة من المتجر. '+(c==="eg"&&p.offers.amazon?" سعر أمازون مش معروض على الموقع.":"")+'</div></div>'+
-  (bars?'<div class="card-box"><h2>مقارنة بالرسم</h2><div class="bars">'+bars+'</div></div>':'')+
-  '<div class="card-box"><h2>تاريخ السعر</h2><div class="note-box">بنبدأ نسجل الأسعار يوم <b>'+ASOF+'</b>. الرسم البياني هيظهر لما يتجمع أسبوع أو أكتر من الأسعار الحقيقية.</div></div>'+
-  '<section style="padding-top:0"><div class="sec-head"><h2>منتجات مشابهة</h2></div><div class="grid">'+cards(sim)+'</div></section></div>';}
 
-function go(q){if(q){location.hash="#/s/"+encodeURIComponent(q);}}
-function toast(t){var e=document.getElementById("ah-toast");if(!e)return;e.textContent=t;e.classList.add("show");setTimeout(function(){e.classList.remove("show");},1600);}
-function setCountry(c){COUNTRY=c;try{localStorage.setItem("oz_country",c);}catch(e){}location.hash="#/";render();}
-function wire(){
- var i=document.getElementById("ah-q"),g=document.getElementById("ah-go");
- if(g){g.onclick=function(){go(i.value.trim());};i.onkeydown=function(e){if(e.key==="Enter"){go(i.value.trim());}};}
- var cs=view.querySelectorAll(".cats button[data-c]");
- for(var k=0;k!==cs.length;k++){cs[k].onclick=function(){go(this.getAttribute("data-c"));};}
- var cc=view.querySelectorAll(".chip[data-cc]");
- for(var j=0;j!==cc.length;j++){cc[j].onclick=function(){CURTAB=this.getAttribute("data-cc");render();};}
- var cp=view.querySelectorAll(".coupon button[data-code]");
- for(var n=0;n!==cp.length;n++){cp[n].onclick=function(){var c=this.getAttribute("data-code");if(navigator.clipboard){navigator.clipboard.writeText(c);}toast("اتنسخ الكود "+c);};}
- var cb=document.querySelectorAll("#ah-cc button[data-country]");
- for(var m=0;m!==cb.length;m++){cb[m].onclick=function(){setCountry(this.getAttribute("data-country"));};}}
-function render(){
- var h=location.hash||"#/";
- if(h.indexOf("#/p/")===0){view.innerHTML=product(decodeURIComponent(h.slice(4)));}
- else if(h.indexOf("#/s/")===0){view.innerHTML=results(decodeURIComponent(h.slice(4)));}
- else{view.innerHTML=home();}
- wire();
- var cb=document.querySelectorAll("#ah-cc button[data-country]");
- for(var z=0;z!==cb.length;z++){cb[z].className=(cb[z].getAttribute("data-country")===COUNTRY)?"on":"";}
- if(h!=="#/"){root.scrollIntoView();}}
-document.getElementById("ah-disc").innerHTML="فيه روابط عمولة في الصفحة دي، من غير أي تكلفة إضافية عليك.";
-var tb=document.getElementById("ah-theme");
-tb.onclick=function(){var d=root.getAttribute("data-theme")!=="dark";root.setAttribute("data-theme",d?"dark":"light");tb.textContent=d?"☀️":"🌙";};
-window.addEventListener("hashchange",render);
-render();
-})();
-</script>
-</body></html>
+def today_cairo():
+    return datetime.now(CAIRO).date()
+
+
+def ar_num(n):
+    return "".join(AR_DIGITS[int(ch)] if ch.isdigit() else ch for ch in str(n))
+
+
+def ar_date(d):
+    return f"{ar_num(d.day)} {AR_MONTHS[d.month - 1]} {ar_num(d.year)}"
+
+
+def en_date(d):
+    return f"{d.day} {EN_MONTHS[d.month - 1]} {d.year}"
+
+
+def to_num(v):
+    try:
+        if isinstance(v, bool):
+            return None
+        return float(str(v).replace(",", "").strip())
+    except (TypeError, ValueError):
+        return None
+
+
+def sane(price, old):
+    """Reject nonsense extractions (0, negative, or wildly off the old price)."""
+    if price is None or price <= 0:
+        return False
+    if old:
+        if price < old * 0.3 or price > old * 3:
+            return False
+    return True
+
+
+# ---------------- fetching ----------------
+
+def fetch_scraperapi(url, key):
+    api = ("http://api.scraperapi.com/?api_key=" + urllib.parse.quote(key)
+           + "&url=" + urllib.parse.quote(url, safe=""))
+    req = urllib.request.Request(api, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=90) as r:
+        return r.read().decode("utf-8", "ignore")
+
+
+def fetch_playwright(url):
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(headless=True)
+        try:
+            page = browser.new_page(user_agent=USER_AGENT)
+            page.goto(url, wait_until="domcontentloaded", timeout=90000)
+            page.wait_for_timeout(4000)
+            return page.content()
+        finally:
+            browser.close()
+
+
+def fetch_html(url, modes):
+    for mode in modes:
+        try:
+            if mode == "scraperapi":
+                key = os.environ.get("SCRAPERAPI_KEY", "")
+                if not key:
+                    continue
+                return fetch_scraperapi(url, key)
+            if mode == "playwright":
+                return fetch_playwright(url)
+        except Exception:
+            continue
+    return None
+
+
+# ---------------- price extraction ----------------
+
+def find_price_in_jsonld(data):
+    if isinstance(data, dict):
+        graph = data.get("@graph")
+        if isinstance(graph, list):
+            for item in graph:
+                p = find_price_in_jsonld(item)
+                if p is not None:
+                    return p
+        offers = data.get("offers")
+        if isinstance(offers, dict) and "price" in offers:
+            return to_num(offers["price"])
+        if isinstance(offers, list):
+            for offer in offers:
+                if isinstance(offer, dict) and "price" in offer:
+                    return to_num(offer["price"])
+        if "price" in data:
+            return to_num(data["price"])
+    elif isinstance(data, list):
+        for item in data:
+            p = find_price_in_jsonld(item)
+            if p is not None:
+                return p
+    return None
+
+
+def extract_price(html, old):
+    """Best-effort current price from a store product page."""
+    for m in re.finditer(
+            r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>',
+            html, re.S | re.I):
+        try:
+            data = json.loads(m.group(1))
+        except Exception:
+            continue
+        price = find_price_in_jsonld(data)
+        if sane(price, old):
+            return price
+    for pat in (r'"price"\s*:\s*"?([\d,]+(?:\.\d+)?)"?',
+                r'price[^0-9]{0,40}?([\d,]+(?:\.\d+)?)'):
+        m = re.search(pat, html)
+        if m:
+            price = to_num(m.group(1))
+            if sane(price, old):
+                return price
+    return None
+
+
+# ---------------- data ----------------
+
+def load_index():
+    text = INDEX.read_text(encoding="utf-8")
+    m = re.search(
+        r"/\*DATA_START\*/\s*var RAW=(.*?);\s*var REFRESHED=\"([^\"]*)\";\s*/\*DATA_END\*/",
+        text, re.S)
+    if not m:
+        raise SystemExit("DATA block not found in index.html")
+    return text, json.loads(m.group(1))
+
+
+def save_index(text, raw, refreshed_iso, d):
+    new_block = ("/*DATA_START*/ var RAW="
+                 + json.dumps(raw, ensure_ascii=False, separators=(",", ":"))
+                 + "; var REFRESHED=\"" + refreshed_iso + "\"; /*DATA_END*/")
+    new_text, n = re.subn(r"/\*DATA_START\*/.*?/\*DATA_END\*/",
+                          lambda _: new_block, text, count=1, flags=re.S)
+    if n != 1:
+        raise SystemExit("failed to replace DATA block in index.html")
+    new_text, n = re.subn(r'var ASOF="[^"]*";',
+                          'var ASOF="' + ar_date(d) + '";', new_text, count=1)
+    if n == 1:
+        new_text, _ = re.subn(r'var ASOF_EN="[^"]*";',
+                              'var ASOF_EN="' + en_date(d) + '";', new_text, count=1)
+    INDEX.write_text(new_text, encoding="utf-8")
+
+
+def noon_url(p, offer):
+    path = offer[3] if len(offer) > 3 else ""
+    c = p.get("c", "eg")
+    if path:
+        if path.startswith("http"):
+            return path
+        return "https://www.noon.com" + path
+    q = p.get("q") or p.get("name", "")
+    return "https://www.noon.com" + SEARCH.get(c, SEARCH["eg"]) + urllib.parse.quote(q)
+
+
+def main():
+    modes = [m.strip() for m in os.environ.get("FETCH_MODE", "scraperapi,playwright").split(",") if m.strip()]
+    text, raw = load_index()
+    jumia = json.loads(JUMIA_JSON.read_text(encoding="utf-8"))
+    d = today_cairo()
+    today = d.isoformat()
+    refreshed = datetime.now(CAIRO).isoformat(timespec="seconds")
+
+    jumia_lines = []
+    noon_lines = []
+    noon_total = 0
+    noon_ok = 0
+    jumia_changed = False
+
+    for p in raw:
+        pid = p["id"]
+        country = p.get("c", "eg")
+        offers = p.get("offers", {})
+
+        # ---- Jumia ----
+        if "jumia" in offers:
+            jo = offers["jumia"]
+            jdata = jumia.get(pid, {})
+            url = jdata.get("url") or (jo[4] if len(jo) > 4 else "")
+            old = jo[0] if isinstance(jo[0], (int, float)) else jdata.get("price")
+            price = None
+            if url:
+                html = fetch_html(url, modes)
+                if html:
+                    price = extract_price(html, old)
+            if price is not None and price != old:
+                jo[0] = int(price) if float(price).is_integer() else price
+                jo[2] = today
+                if pid in jumia:
+                    jumia[pid]["price"] = jo[0]
+                    jumia[pid]["date"] = today
+                    jumia_changed = True
+            shown = jo[0] if isinstance(jo[0], (int, float)) else (jdata.get("price") or "")
+            link = jo[3] if len(jo) > 3 else ""
+            jumia_lines.append(
+                f"JUMIA {pid}: {shown} {'affiliate link' if link else 'no affiliate link yet'}")
+
+        # ---- Noon (Egypt is off by design) ----
+        if "noon" in offers:
+            if country == "eg":
+                continue
+            no = offers["noon"]
+            old = no[0] if isinstance(no[0], (int, float)) else None
+            noon_total += 1
+            url = noon_url(p, no)
+            price = None
+            html = fetch_html(url, modes)
+            if html:
+                price = extract_price(html, old)
+            if price is None:
+                reason = "no_matching_listing" if not (len(no) > 3 and no[3]) else "fetch_failed"
+                noon_lines.append(f"SKIP {pid}/noon: {reason} (kept {old})")
+                continue
+            noon_ok += 1
+            if old is None or price != old:
+                no[0] = int(price) if float(price).is_integer() else price
+                no[2] = today
+                if old is not None:
+                    noon_lines.append(f"CHANGE {pid}/noon: {old} -> {no[0]}")
+
+    save_index(text, raw, refreshed, d)
+    if jumia_changed:
+        JUMIA_JSON.write_text(json.dumps(jumia, ensure_ascii=False, indent=1) + "\n",
+                              encoding="utf-8")
+    lines = [f"{today} updated {noon_ok}/{noon_total} offers [{','.join(modes)}]"]
+    lines.extend(jumia_lines)
+    lines.extend(noon_lines)
+    LAST_RUN.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"done: noon {noon_ok}/{noon_total} updated, "
+          f"{len(noon_lines)} noon log lines, {len(jumia_lines)} jumia lines")
+
+
+if __name__ == "__main__":
+    main()
