@@ -1,27 +1,30 @@
-2026-12-06 updated 16/17 offers [scraperapi,playwright]
-JUMIA iph17: 73100 affiliate link
-JUMIA iph16: 57499 no affiliate link yet
-JUMIA iph15: 54869 affiliate link
-JUMIA a56: 25999 affiliate link
-JUMIA a16: 9499 no affiliate link yet
+2026-12-08 updated 2/10 offers [scraperapi,playwright]
+JUMIA iph17: 77500 affiliate link
+JUMIA iph16: 149999 no affiliate link yet
+JUMIA iph15: 53469 affiliate link
+JUMIA a56: 25499 affiliate link
+JUMIA a16: 18999 no affiliate link yet
 JUMIA note17: 15905 no affiliate link yet
-JUMIA tv50: 18199 no affiliate link yet
+JUMIA tv50: 18499 no affiliate link yet
 JUMIA tv55: 20499 affiliate link
-JUMIA tosh55: 19499 no affiliate link yet
+JUMIA tosh55: 18599 no affiliate link yet
 JUMIA tosh50: 16499 affiliate link
-JUMIA lgw8: 20499 no affiliate link yet
-JUMIA toshw: 19087 no affiliate link yet
-JUMIA mideaac: 19999 no affiliate link yet
-JUMIA fry92: 6999 no affiliate link yet
-JUMIA bd8: 4899 no affiliate link yet
+JUMIA lgw8: 20599 no affiliate link yet
+JUMIA toshw: 19680 no affiliate link yet
+JUMIA mideaac: 20350 no affiliate link yet
+JUMIA fry92: 6849 no affiliate link yet
+JUMIA fry120: 5499 no affiliate link yet
+JUMIA bd8: 5449 no affiliate link yet
 JUMIA lenovo: 47690 affiliate link
 JUMIA victus: 72999 affiliate link
-JUMIA jbl520: 2050 no affiliate link yet
-CHANGE iph17/noon: 72628 -> 72629
-CHANGE a56/noon: 24777 -> 24775
-CHANGE tv50/noon: 19300 -> 19680
-CHANGE tosh50/noon: 17499 -> 18999
-CHANGE lgw8/noon: 21888 -> 21799
-SKIP mideaac/noon: no_matching_listing (kept 21649)
-CHANGE fry92/noon: 7125 -> 7249
-CHANGE jbl520/noon: 2200 -> 2188
+JUMIA jbl520: 855 no affiliate link yet
+SKIP sa-iph17/noon: no_matching_listing (kept 3599.0)
+SKIP sa-iph16/noon: no_matching_listing (kept 2919.0)
+SKIP sa-a56/noon: no_matching_listing (kept 1759.0)
+CHANGE sa-jbl520/noon: 179.0 -> 365
+SKIP sa-note17/noon: no_matching_listing (kept 1100.0)
+SKIP ae-iph17/noon: no_matching_listing (kept 3299.0)
+CHANGE ae-a56/noon: 1199.0 -> 365
+SKIP ae-tv50/noon: no_matching_listing (kept 1310.0)
+SKIP ae-lgw8/noon: no_matching_listing (kept 1749.0)
+SKIP ae-jbl520/noon: no_matching_listing (kept 121.0)
