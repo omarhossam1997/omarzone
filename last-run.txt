@@ -1,4 +1,4 @@
-2026-12-08 updated 2/10 offers [scraperapi,playwright]
+2026-12-09 updated 2/10 offers [scraperapi,playwright]
 JUMIA iph17: 77500 affiliate link
 JUMIA iph16: 149999 no affiliate link yet
 JUMIA iph15: 53469 affiliate link
@@ -21,10 +21,8 @@ JUMIA jbl520: 855 no affiliate link yet
 SKIP sa-iph17/noon: no_matching_listing (kept 3599.0)
 SKIP sa-iph16/noon: no_matching_listing (kept 2919.0)
 SKIP sa-a56/noon: no_matching_listing (kept 1759.0)
-CHANGE sa-jbl520/noon: 179.0 -> 365
 SKIP sa-note17/noon: no_matching_listing (kept 1100.0)
 SKIP ae-iph17/noon: no_matching_listing (kept 3299.0)
-CHANGE ae-a56/noon: 1199.0 -> 365
 SKIP ae-tv50/noon: no_matching_listing (kept 1310.0)
 SKIP ae-lgw8/noon: no_matching_listing (kept 1749.0)
 SKIP ae-jbl520/noon: no_matching_listing (kept 121.0)
