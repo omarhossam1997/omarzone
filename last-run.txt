@@ -1,4 +1,4 @@
-2026-12-10 updated 2/10 offers [scraperapi,playwright]
+2026-12-11 updated 2/10 offers [scraperapi,playwright]
 JUMIA iph17: 77500 affiliate link
 JUMIA iph16: 149999 no affiliate link yet
 JUMIA iph15: 53469 affiliate link
@@ -12,7 +12,7 @@ JUMIA tosh50: 16499 affiliate link
 JUMIA lgw8: 21999 no affiliate link yet
 JUMIA toshw: 19680 no affiliate link yet
 JUMIA mideaac: 20350 no affiliate link yet
-JUMIA fry92: 6849 no affiliate link yet
+JUMIA fry92: 7140 no affiliate link yet
 JUMIA fry120: 5499 no affiliate link yet
 JUMIA bd8: 5449 no affiliate link yet
 JUMIA lenovo: 47690 affiliate link
