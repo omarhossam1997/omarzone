@@ -188,7 +188,7 @@ AMAZON_BLOCK_MARKERS = (
     "automated access to Amazon data",  # block page footer
 )
 
-AR_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
+AR_TO_EN_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
 
 
 def is_amazon_blocked(html):
@@ -207,7 +207,7 @@ def extract_amazon_price(html, old):
         return None
     if is_amazon_blocked(html):
         return None
-    text = html.translate(AR_DIGITS)
+    text = html.translate(AR_TO_EN_DIGITS)
     for m in re.finditer(
             r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>',
             text, re.S | re.I):
