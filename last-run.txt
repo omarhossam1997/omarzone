@@ -3,7 +3,7 @@ JUMIA iph17: 71969 affiliate link
 JUMIA iph16: 149999 no affiliate link yet
 JUMIA iph15: 53469 affiliate link
 JUMIA a56: 25499 affiliate link
-JUMIA a16: 18999 no affiliate link yet
+JUMIA a16: 8599 no affiliate link yet
 JUMIA note17: 15905 no affiliate link yet
 JUMIA tv50: 18499 no affiliate link yet
 JUMIA tv55: 20499 affiliate link
@@ -25,14 +25,14 @@ AMAZON iph16: 75299
 AMAZON a56: 30500
 AMAZON a16: 11850
 SKIP note17/amazon: no_asin (kept None)
-SKIP tv50/amazon: fetch_failed (kept None)
+AMAZON tv50: 18499
 SKIP tv55/amazon: no_asin (kept None)
 SKIP tosh50/amazon: no_asin (kept None)
 AMAZON lgw8: 21799
 SKIP toshw/amazon: no_asin (kept None)
 AMAZON fry92: 7249
-SKIP fry120/amazon: blocked (kept None)
-AMAZON bd8: 5386
+AMAZON fry120: 5727.18
+AMAZON bd8: 5384
 AMAZON lenovo: 42499
 AMAZON jbl520: 2199.99
 AMAZON gcourt: 2779
