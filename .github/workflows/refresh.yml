@@ -28,7 +28,7 @@ jobs:
         env:
           SCRAPERAPI_KEY: ${{ secrets.SCRAPERAPI_KEY }}
           FETCH_MODE: scraperapi,playwright
-        run: python scripts/update_prices.py
+        run: python -u scripts/update_prices.py
       - name: Save changes
         if: always()        # always publish the log; index.html only changes when a price really updated
         run: |
