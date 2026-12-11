@@ -15,6 +15,10 @@ Contract (kept from the previous script):
 - Writes updated prices/dates back into index.html (RAW + REFRESHED +
   ASOF/ASOF_EN) and jumia.json, and writes last-run.txt in the established
   format (JUMIA lines, CHANGE/SKIP lines for Noon).
+- Records one daily snapshot per successfully fetched jumia/noon price
+  into history.json (at most one per day per product/store, newest
+  HIST_MAX kept). Amazon is never recorded: its prices stay hidden
+  (Associates policy).
 - One bad product never fails the whole run: failures are logged as SKIP
   lines and old prices are kept.
 """
@@ -37,6 +41,8 @@ ROOT = Path(__file__).resolve().parent.parent
 INDEX = ROOT / "index.html"
 JUMIA_JSON = ROOT / "jumia.json"
 LAST_RUN = ROOT / "last-run.txt"
+HISTORY_JSON = ROOT / "history.json"
+HIST_MAX = 120  # keep at most this many daily snapshots per product/store
 
 AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
              "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
@@ -201,6 +207,57 @@ def save_index(text, raw, refreshed_iso, d):
     INDEX.write_text(new_text, encoding="utf-8")
 
 
+def load_history():
+    """Price-history snapshots: {pid: {store: [[date, price], ...]}}.
+
+    Only jumia/noon are ever recorded; Amazon prices are never stored
+    (Associates policy). A missing or corrupt file starts empty so a
+    bad history file can never fail a price run.
+    """
+    try:
+        data = json.loads(HISTORY_JSON.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    clean = {}
+    for pid, stores in data.items():
+        if not isinstance(stores, dict):
+            continue
+        entry = {}
+        for store, pts in stores.items():
+            if store not in ("jumia", "noon") or not isinstance(pts, list):
+                continue
+            good = [p for p in pts
+                    if isinstance(p, list) and len(p) == 2
+                    and isinstance(p[0], str) and isinstance(p[1], (int, float))]
+            if good:
+                entry[store] = good[-HIST_MAX:]
+        if entry:
+            clean[pid] = entry
+    return clean
+
+
+def record_history(history, pid, store, today, price):
+    """Append one [today, price] snapshot if the last one is older.
+
+    At most one snapshot per day per product/store; keeps the newest
+    HIST_MAX entries. Returns True when a snapshot was added.
+    """
+    if store not in ("jumia", "noon"):
+        return False
+    if not isinstance(price, (int, float)):
+        return False
+    price = int(price) if float(price).is_integer() else price
+    per_store = history.setdefault(pid, {})
+    pts = per_store.setdefault(store, [])
+    if pts and pts[-1][0] == today:
+        return False
+    pts.append([today, price])
+    del pts[:-HIST_MAX]
+    return True
+
+
 def noon_url(p, offer):
     path = offer[3] if len(offer) > 3 else ""
     c = p.get("c", "eg")
@@ -216,6 +273,8 @@ def main():
     modes = [m.strip() for m in os.environ.get("FETCH_MODE", "scraperapi,playwright").split(",") if m.strip()]
     text, raw = load_index()
     jumia = json.loads(JUMIA_JSON.read_text(encoding="utf-8"))
+    history = load_history()
+    history_changed = False
     d = today_cairo()
     today = d.isoformat()
     refreshed = datetime.now(CAIRO).isoformat(timespec="seconds")
@@ -249,6 +308,8 @@ def main():
                     jumia[pid]["price"] = jo[0]
                     jumia[pid]["date"] = today
                     jumia_changed = True
+            if price is not None:
+                history_changed = record_history(history, pid, "jumia", today, price) or history_changed
             shown = jo[0] if isinstance(jo[0], (int, float)) else (jdata.get("price") or "")
             link = jo[3] if len(jo) > 3 else ""
             jumia_lines.append(
@@ -271,12 +332,16 @@ def main():
                 noon_lines.append(f"SKIP {pid}/noon: {reason} (kept {old})")
                 continue
             noon_ok += 1
+            history_changed = record_history(history, pid, "noon", today, price) or history_changed
             if old is None or price != old:
                 no[0] = int(price) if float(price).is_integer() else price
                 no[2] = today
                 if old is not None:
                     noon_lines.append(f"CHANGE {pid}/noon: {old} -> {no[0]}")
 
+    if history_changed:
+        HISTORY_JSON.write_text(json.dumps(history, ensure_ascii=False, indent=1) + "\n",
+                                encoding="utf-8")
     save_index(text, raw, refreshed, d)
     if jumia_changed:
         JUMIA_JSON.write_text(json.dumps(jumia, ensure_ascii=False, indent=1) + "\n",
