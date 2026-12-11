@@ -142,5 +142,29 @@
   "url": "https://www.jumia.com.eg/jbl-jbl-wireless-headphones-tune-520bt-white-130186279.html",
   "link": "",
   "confirmed": false
+ },
+ "snease": {
+  "price": 4199.4,
+  "date": "2026-12-11",
+  "sku": "",
+  "url": "https://www.jumia.com.eg/adidas-women-running-supernova-ease-shoes-ih0800-131619860.html",
+  "link": "",
+  "confirmed": false
+ },
+ "nblast": {
+  "price": 3799,
+  "date": "2026-12-11",
+  "sku": "",
+  "url": "https://www.jumia.com.eg/ninja-bc151smbk-blast-portable-blender-cordless-18oz.-vessel-personal-blender-for-shakes-smoothies-bpa-free-leakproof-lid-sip-spout-usb-c-rechargeable-dishwasher-safe-parts-black-134135937.html",
+  "link": "",
+  "confirmed": false
+ },
+ "ur5": {
+  "price": 4199.4,
+  "date": "2026-12-11",
+  "sku": "",
+  "url": "https://www.jumia.com.eg/adidas-ultrarun-5-w-running-shoes-ih2638-131618788.html",
+  "link": "",
+  "confirmed": false
  }
 }
