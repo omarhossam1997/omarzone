@@ -9,16 +9,17 @@ Contract (kept from the previous script):
 - Reads product data (RAW) from index.html between /*DATA_START*/ and
   /*DATA_END*/, and Jumia data from jumia.json.
 - Fetches current Noon prices (ScraperAPI first, Playwright/Chromium
-  fallback) and current Jumia prices. Amazon offers are never fetched:
-  Amazon prices stay hidden on the site (Associates policy).
+  fallback) and current Jumia prices. Amazon prices are fetched too
+  (ScraperAPI only, never Playwright/direct) and shown on the site, by
+  Omar's explicit decision (2026-12-11): he accepts the Associates
+  policy risk himself.
 - Noon is Egypt-off: noon offers for country "eg" are skipped entirely.
 - Writes updated prices/dates back into index.html (RAW + REFRESHED +
   ASOF/ASOF_EN) and jumia.json, and writes last-run.txt in the established
   format (JUMIA lines, CHANGE/SKIP lines for Noon).
-- Records one daily snapshot per successfully fetched jumia/noon price
-  into history.json (at most one per day per product/store, newest
-  HIST_MAX kept). Amazon is never recorded: its prices stay hidden
-  (Associates policy).
+- Records one daily snapshot per successfully fetched jumia/noon/amazon
+  price into history.json (at most one per day per product/store, newest
+  HIST_MAX kept).
 - One bad product never fails the whole run: failures are logged as SKIP
   lines and old prices are kept.
 """
@@ -179,6 +180,72 @@ def extract_price(html, old):
     return None
 
 
+# ---------------- Amazon ----------------
+
+AMAZON_BLOCK_MARKERS = (
+    "عذرًا", "عذراً",  # Amazon.eg Arabic block page ("عذرًا!")
+    "Enter the characters you see below",  # captcha page
+    "automated access to Amazon data",  # block page footer
+)
+
+AR_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
+
+
+def is_amazon_blocked(html):
+    return any(m in html for m in AMAZON_BLOCK_MARKERS)
+
+
+def extract_amazon_price(html, old):
+    """Current price from an amazon.eg product page (ScraperAPI HTML).
+
+    Returns None for block/captcha pages, pages without a price, or
+    implausible extractions. Tries, in order: JSON-LD offers.price,
+    Amazon's own priceToPay/displayPrice JSON, the a-price whole/fraction
+    markup, then the priceblock spans.
+    """
+    if not html:
+        return None
+    if is_amazon_blocked(html):
+        return None
+    text = html.translate(AR_DIGITS)
+    for m in re.finditer(
+            r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>',
+            text, re.S | re.I):
+        try:
+            data = json.loads(m.group(1))
+        except Exception:
+            continue
+        price = find_price_in_jsonld(data)
+        if sane(price, old):
+            return price
+    for pat in (r'"priceToPay"\s*:\s*\{\s*"amount"\s*:\s*([\d,]+(?:\.\d+)?)',
+                r'"displayPrice"\s*:\s*"[^"]*?([\d,]+(?:\.\d+)?)',
+                r'"corePriceDisplay"\s*:\s*"[^"]*?([\d,]+(?:\.\d+)?)'):
+        m = re.search(pat, text)
+        if m:
+            price = to_num(m.group(1))
+            if sane(price, old):
+                return price
+    m = re.search(r'class="a-price-whole">([\d,]+)<', text)
+    if m:
+        whole = to_num(m.group(1))
+        frac = re.search(r'class="a-price-fraction">(\d{1,2})<', text)
+        price = None
+        if whole is not None:
+            price = whole + (float("0." + frac.group(1)) if frac else 0.0)
+        if sane(price, old):
+            return price
+    m = re.search(r'id="priceblock_(?:ourprice|dealprice|saleprice)"[^>]*>', text)
+    if m:
+        chunk = re.sub(r'<[^>]+>', ' ', text[m.end():m.end() + 200])
+        m2 = re.search(r'([\d,]+(?:\.\d+)?)', chunk)
+        if m2:
+            price = to_num(m2.group(1))
+            if sane(price, old):
+                return price
+    return None
+
+
 # ---------------- data ----------------
 
 def load_index():
@@ -210,8 +277,8 @@ def save_index(text, raw, refreshed_iso, d):
 def load_history():
     """Price-history snapshots: {pid: {store: [[date, price], ...]}}.
 
-    Only jumia/noon are ever recorded; Amazon prices are never stored
-    (Associates policy). A missing or corrupt file starts empty so a
+    Stores recorded: jumia, noon and amazon (Amazon added 2026-12-11 by
+    Omar's decision). A missing or corrupt file starts empty so a
     bad history file can never fail a price run.
     """
     try:
@@ -226,7 +293,7 @@ def load_history():
             continue
         entry = {}
         for store, pts in stores.items():
-            if store not in ("jumia", "noon") or not isinstance(pts, list):
+            if store not in ("jumia", "noon", "amazon") or not isinstance(pts, list):
                 continue
             good = [p for p in pts
                     if isinstance(p, list) and len(p) == 2
@@ -244,7 +311,7 @@ def record_history(history, pid, store, today, price):
     At most one snapshot per day per product/store; keeps the newest
     HIST_MAX entries. Returns True when a snapshot was added.
     """
-    if store not in ("jumia", "noon"):
+    if store not in ("jumia", "noon", "amazon"):
         return False
     if not isinstance(price, (int, float)):
         return False
@@ -281,8 +348,11 @@ def main():
 
     jumia_lines = []
     noon_lines = []
+    amazon_lines = []
     noon_total = 0
     noon_ok = 0
+    amazon_total = 0
+    amazon_ok = 0
     jumia_changed = False
 
     for p in raw:
@@ -314,6 +384,48 @@ def main():
             link = jo[3] if len(jo) > 3 else ""
             jumia_lines.append(
                 f"JUMIA {pid}: {shown} {'affiliate link' if link else 'no affiliate link yet'}")
+
+        # ---- Amazon (Egypt only; ScraperAPI only — never direct/Playwright) ----
+        # Omar's explicit decision (2026-12-11): show Amazon prices and
+        # accept the Associates-policy risk himself.
+        if "amazon" in offers and country == "eg":
+            ao = offers["amazon"]
+            asin = ao[3] if len(ao) > 3 else ""
+            old = ao[0] if isinstance(ao[0], (int, float)) else None
+            price = None
+            reason = None
+            if not asin:
+                reason = "no_asin"
+            else:
+                amazon_total += 1
+                key = os.environ.get("SCRAPERAPI_KEY", "")
+                html = None
+                if not key:
+                    reason = "no_scraperapi_key"
+                else:
+                    try:
+                        html = fetch_scraperapi(
+                            "https://www.amazon.eg/dp/" + asin, key)
+                    except Exception:
+                        html = None
+                    if html is None:
+                        reason = "fetch_failed"
+                    elif is_amazon_blocked(html):
+                        reason = "blocked"
+                    else:
+                        price = extract_amazon_price(html, old)
+                        if price is None:
+                            reason = "no_price"
+            if price is None:
+                amazon_lines.append(f"SKIP {pid}/amazon: {reason} (kept {old})")
+            else:
+                amazon_ok += 1
+                history_changed = record_history(history, pid, "amazon", today, price) or history_changed
+                if old is None or price != old:
+                    ao[0] = int(price) if float(price).is_integer() else price
+                    ao[1] = ""
+                    ao[2] = today
+                amazon_lines.append(f"AMAZON {pid}: {ao[0]}")
 
         # ---- Noon (Egypt is off by design) ----
         if "noon" in offers:
@@ -348,10 +460,13 @@ def main():
                               encoding="utf-8")
     lines = [f"{today} updated {noon_ok}/{noon_total} offers [{','.join(modes)}]"]
     lines.extend(jumia_lines)
+    lines.extend(amazon_lines)
     lines.extend(noon_lines)
     LAST_RUN.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"done: noon {noon_ok}/{noon_total} updated, "
-          f"{len(noon_lines)} noon log lines, {len(jumia_lines)} jumia lines")
+          f"amazon {amazon_ok}/{amazon_total} updated, "
+          f"{len(noon_lines)} noon log lines, {len(jumia_lines)} jumia lines, "
+          f"{len(amazon_lines)} amazon lines")
 
 
 if __name__ == "__main__":
