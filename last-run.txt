@@ -1,4 +1,4 @@
-2026-12-12 updated 1/10 offers [scraperapi,playwright]
+2026-12-13 updated 2/10 offers [scraperapi,playwright]
 JUMIA iph17: 71969 affiliate link
 JUMIA iph16: 149999 no affiliate link yet
 JUMIA iph15: 53469 affiliate link
@@ -21,18 +21,18 @@ JUMIA jbl520: 855 no affiliate link yet
 JUMIA snease: 4199.4 no affiliate link yet
 JUMIA nblast: 3799 no affiliate link yet
 JUMIA ur5: 4199.4 no affiliate link yet
-AMAZON iph16: 64999
-AMAZON a56: 30500
+SKIP iph16/amazon: no_price (kept 64999)
+SKIP a56/amazon: blocked (kept 30500)
 AMAZON a16: 11850
 SKIP note17/amazon: no_asin (kept None)
 AMAZON tv50: 18499
 SKIP tv55/amazon: no_asin (kept None)
 SKIP tosh50/amazon: no_asin (kept None)
-AMAZON lgw8: 21999
+AMAZON lgw8: 21799
 SKIP toshw/amazon: no_asin (kept None)
 AMAZON fry92: 7249
-AMAZON fry120: 5727.18
-AMAZON bd8: 5381
+AMAZON fry120: 4232.55
+AMAZON bd8: 5378
 AMAZON lenovo: 42499
 AMAZON jbl520: 2199.99
 AMAZON gcourt: 2779
@@ -43,7 +43,6 @@ AMAZON ur5: 3667
 SKIP sa-iph17/noon: no_matching_listing (kept 3599.0)
 SKIP sa-iph16/noon: no_matching_listing (kept 2919.0)
 SKIP sa-a56/noon: no_matching_listing (kept 1759.0)
-SKIP sa-jbl520/noon: no_matching_listing (kept 365)
 SKIP sa-note17/noon: no_matching_listing (kept 365)
 SKIP ae-iph17/noon: no_matching_listing (kept 3299.0)
 SKIP ae-tv50/noon: no_matching_listing (kept 1310.0)
