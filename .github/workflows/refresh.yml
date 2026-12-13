@@ -1,10 +1,9 @@
 name: refresh-prices
 on:
   schedule:
-    # 05:17 and 17:17 UTC = 07:17 and 19:17 Cairo (every 12 hours).
+    # Hourly: 17 minutes past every hour UTC (19:17, 20:17 ... Cairo is UTC+2).
     # Off-minute on purpose: GitHub delays or drops minute-0 schedules.
-    - cron: "17 5 * * *"
-    - cron: "17 17 * * *"
+    - cron: "17 * * * *"
   workflow_dispatch: {}       # lets you press "Run workflow" by hand
 permissions:
   contents: write
