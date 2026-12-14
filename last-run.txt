@@ -1,4 +1,4 @@
-2026-12-13 updated 0/10 offers [scraperapi,playwright]
+2026-12-14 updated 0/10 offers [scraperapi,playwright]
 JUMIA iph17: 71969 affiliate link
 JUMIA iph16: 145999 no affiliate link yet
 JUMIA iph15: 53469 affiliate link
@@ -22,23 +22,23 @@ JUMIA snease: 4199.4 no affiliate link yet
 JUMIA nblast: 3799 no affiliate link yet
 JUMIA ur5: 4199.4 no affiliate link yet
 JUMIA rapoom100: 399 no affiliate link yet
-AMAZON iph16: 64999
-AMAZON a56: 30500
-AMAZON a16: 12000
+SKIP iph16/amazon: fetch_failed (kept 64999)
+SKIP a56/amazon: fetch_failed (kept 30500)
+SKIP a16/amazon: fetch_failed (kept 12000)
 SKIP note17/amazon: no_asin (kept None)
-AMAZON tv50: 18499
+SKIP tv50/amazon: fetch_failed (kept 18499)
 SKIP tv55/amazon: no_asin (kept None)
 SKIP tosh50/amazon: no_asin (kept None)
-AMAZON lgw8: 19790
+SKIP lgw8/amazon: fetch_failed (kept 19790)
 SKIP toshw/amazon: no_asin (kept None)
-AMAZON fry92: 7249
-AMAZON fry120: 4230
-AMAZON bd8: 5378
-AMAZON lenovo: 42499
-AMAZON jbl520: 2199.99
-AMAZON gcourt: 2779
+SKIP fry92/amazon: fetch_failed (kept 7249)
+SKIP fry120/amazon: fetch_failed (kept 4230)
+SKIP bd8/amazon: fetch_failed (kept 5378)
+SKIP lenovo/amazon: fetch_failed (kept 42499)
+SKIP jbl520/amazon: fetch_failed (kept 2199.99)
+SKIP gcourt/amazon: fetch_failed (kept 2779)
 SKIP snease/amazon: fetch_failed (kept None)
-AMAZON nblast: 3799
+SKIP nblast/amazon: fetch_failed (kept 3799)
 SKIP lvshorts/amazon: fetch_failed (kept 2775)
 SKIP ur5/amazon: fetch_failed (kept 3667)
 SKIP dftshirt/amazon: fetch_failed (kept 329)
