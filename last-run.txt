@@ -1,4 +1,4 @@
-2026-12-14 updated 0/10 offers [scraperapi,playwright]
+2026-12-15 updated 0/10 offers [scraperapi,playwright]
 JUMIA iph17: 71969 affiliate link
 JUMIA iph16: 145999 no affiliate link yet
 JUMIA iph15: 53469 affiliate link
